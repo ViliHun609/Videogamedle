@@ -1456,6 +1456,28 @@
       },
       "audio": null,
       "funFacts": []
+    },
+    {
+      "id": "grand-theft-auto-vi",
+      "name": "Grand Theft Auto VI",
+      "releaseYear": 2026,
+      "developer": "Rockstar Games",
+      "publisher": "Rockstar Games",
+      "genre": [
+        "Action-Adventure",
+        "Open World"
+      ],
+      "platform": [
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 1,
+      "images": {
+        "preview": "/assets/games/grand-theft-auto-vi/preview.webp",
+        "gameplay": "/assets/games/grand-theft-auto-vi/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
     }
   ]
 }

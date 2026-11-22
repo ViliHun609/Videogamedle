@@ -323,31 +323,34 @@ function testsearch() {
 
 function handleKeys(e) {
   //console.log(e.key);
-
+  maxElemInSearchBar = 4
   if (e.key === "Enter") {
     e.preventDefault();
-    guessCurrentGame(results[0])
-    deleteCurrentGuess(results[0])
+    guessCurrentGame(results[arrowIndex])
+    deleteCurrentGuess(results[arrowIndex], arrowIndex)
   } else if(e.key === "Escape") {
     searchbar.value = ""
     document.activeElement.blur()
     //hideSearchFilter()
+  } else if(e.key === "ArrowDown" || e.key === "ArrowUp") {
+    ArrowSelect(e.key)
   }
   console.log(e.key)
   
 }
 
-function deleteCurrentGuess(guessedGame) {
+function deleteCurrentGuess(guessedGame, targtIndex) {
 
-        console.log(results)
+        //console.log(results)
+        console.log(guessedGame)
         for(let j = 0; j < guesserList.length; j++) {
             //console.log(guessedGame.id)
             if(guessedGame.id === guesserList[j].id) {
-                console.log(guesserList)
+                //console.log(guesserList)
                 //console.log(guesserList[j].id)
                 guesserList.splice(j, 1)
-                results.splice(0, 1)
-                console.log(guesserList)
+                results.splice(targtIndex, 1) // FONTOS!! HIBAK
+                //console.log(guesserList)
                 displayGamesFilter(results)
             }
         }
@@ -357,6 +360,20 @@ function deleteCurrentGuess(guessedGame) {
 
     // console.log(guesserList)
 }
+
+let arrowIndex = 0
+function ArrowSelect(direction) {
+    if(direction === "ArrowUp") {
+        arrowIndex-- 
+    } else {
+        arrowIndex++
+    }
+    // console.log(arrowIndex)
+    // console.log(direction)
+    displayGamesFilter(results)
+
+}
+
 
 let win = 0;
 let lost = 0;
@@ -410,20 +427,32 @@ function test(e) {
     console.log(e.target)
 }
 
+let maxElemInSearchBar = 4
 function displayGamesFilter(games) {
+
+    if(results.length < maxElemInSearchBar) {
+        maxElemInSearchBar = results.length
+    }
 
     searchFilter.innerHTML = ""
      //let filtered = "";
-    for(let i = 0; i < games.length && i < 4; i++) {
+    for(let i = 0; i < games.length && i < maxElemInSearchBar; i++) {
         let game = games[i]
         let number = i + 1;
 
+        if(arrowIndex >= maxElemInSearchBar) {
+            arrowIndex = 0
+        } else if(arrowIndex === -1) {
+            arrowIndex = maxElemInSearchBar-1   
+        }
+
         const gameChild = document.createElement("a")
 
+
         gameChild.innerHTML = `
-            <div id="${i}" class="dropdown-item ink-wash flex items-center gap-3 px-4 py-2 rounded-xl element-hover hover-list-element ${i===0 ? "selectedWithKeyboard": "" }">
-                    <img src="${game.images.preview}" alt="" class="w-12 h-12 rounded-lg">
-                    <h3 class="font-bold leading-none pointer-events-none">${game.name}</h3>
+            <div id="${i}" class="dropdown-item ink-wash flex items-center gap-3 px-4 py-2 rounded-xl element-hover hover-list-element ${arrowIndex === i ? "selectedWithKeyboard": "" }">
+                    <img src="${game.images.preview}" alt="" class="w-12 h-12 rounded-lg"  >
+                    <h3 class="font-bold leading-none pointer-events-none">${game.name} </h3>
                     <span class="text-sm opacity-70 ml-auto pointer-events-none">${game.releaseYear}</span>
             </div>
         `
@@ -453,6 +482,7 @@ function displayGamesFilter(games) {
         //       </div>
         //     `
         // }
+
     }
 
     const searchItems = document.querySelectorAll(".searchItem");
@@ -466,7 +496,8 @@ function displayGamesFilter(games) {
     const guessWithMouse = (e) => {
         e.preventDefault();
         guessCurrentGame(results[e.target.id])
-        deleteCurrentGuess(results[e.target.id])
+        console.log(e.target.id)
+        deleteCurrentGuess(results[e.target.id], e.target.id)
     }
     searchItems.forEach(item => item.addEventListener("click", guessWithMouse));
     
@@ -521,6 +552,7 @@ function winnerOverlay() {
 function hideOverlay() {
     type.innerHTML = ""
     type.classList.add("hidden")
+    searchFilter.innerHTML = ""
     //guessedState.innerText = "Game is locked"
 }
 

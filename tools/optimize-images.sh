@@ -11,8 +11,13 @@
 #  Quick reference
 #    ./tools/optimize-images.sh --check
 #        Audit only, encodes nothing: which JSON entries have images, which
-#        are missing, folders with no JSON entry, legacy .jpg references,
-#        leftover fat .jpg files.
+#        are missing, folders with no JSON entry, legacy .jpg references, and
+#        every non-WebP image under assets/ and images/ (recognized sources
+#        vs. files no rule would pick up).
+#
+#    ./tools/optimize-images.sh --list-nonwebp
+#        Flat list of every non-WebP image under assets/ and images/ with its
+#        size and real format, biggest first. Encodes nothing.
 #
 #    ./tools/optimize-images.sh
 #        Dry run. Encodes into a temp dir and prints a real before/after
@@ -56,6 +61,7 @@ FORCE=0
 PRUNE=0
 REWRITE=0
 CHECK=0
+LIST=0
 ONLY=""
 FORMAT="webp"                 # webp | jpeg | both
 OUT_DIR="assets-optimized"
@@ -98,6 +104,9 @@ Usage: tools/optimize-images.sh [options]
                      and shared_background_chooser.js (always global and
                      idempotent). Refuses to run if the anchors are missing.
   --check            audit the image data and exit; encodes nothing
+  --list-nonwebp     list every non-WebP image under assets/ and images/
+                     (size, real format, whether a rule picks it up);
+                     encodes nothing
   --out DIR          output dir for --apply without --inplace
                      (default: assets-optimized)
   --quality N        override the quality for every class
@@ -117,6 +126,7 @@ while [ $# -gt 0 ]; do
     --prune)    PRUNE=1 ;;
     --rewrite-paths) REWRITE=1 ;;
     --check)    CHECK=1 ;;
+    --list-nonwebp) LIST=1 ;;
     --only)     ONLY="${2:?--only needs a pattern}"; shift ;;
     --format)   FORMAT="${2:?--format needs a value}"; shift ;;
     --webp)     FORMAT=webp ;;
@@ -155,7 +165,46 @@ run_check() {
     return 1
   fi
   python3 - <<'PY'
-import glob, json, os, re
+import glob, json, os, re, shutil, subprocess
+
+HAVE_IDENTIFY = shutil.which('identify') is not None
+RASTER = {'.jpg', '.jpeg', '.png', '.webp', '.gif', '.bmp',
+          '.tif', '.tiff', '.avif', '.ico', '.heic', '.heif', '.jxl'}
+
+
+def is_recognized(p):
+    """True if one of the script's source rules would pick this file up."""
+    parts = p.split(os.sep)
+    ext = os.path.splitext(p)[1].lower()
+    if len(parts) == 4 and parts[0] == 'assets' and parts[1] == 'games':
+        stem = os.path.splitext(parts[3])[0].lower()
+        return stem in ('gameplay', 'preview', '2gameplay') and ext in ('.jpg', '.jpeg', '.png')
+    if len(parts) == 3 and parts[0] == 'assets' and parts[1] == 'background':
+        return ext in ('.jpg', '.jpeg', '.png')
+    if len(parts) >= 3 and parts[0] == 'images':
+        if parts[1] in ('logo', 'categories'):
+            return ext == '.png'
+        if parts[1] == 'loading' and len(parts) == 3:
+            return ext == '.png'
+    return False
+
+
+def real_format(p):
+    if not HAVE_IDENTIFY:
+        return '?'
+    try:
+        out = subprocess.run(['identify', '-format', '%m', p],
+                             capture_output=True, text=True)
+        return out.stdout.strip() or 'unreadable'
+    except OSError:
+        return '?'
+
+
+EXPECTED = {'.jpg': {'JPEG'}, '.jpeg': {'JPEG'}, '.png': {'PNG'},
+            '.gif': {'GIF'}, '.bmp': {'BMP'}, '.tif': {'TIFF'},
+            '.tiff': {'TIFF'}, '.avif': {'AVIF', 'HEIC'},
+            '.heic': {'HEIC', 'AVIF'}, '.heif': {'HEIC', 'AVIF'},
+            '.ico': {'ICO'}, '.jxl': {'JXL'}}
 
 games = json.load(open('JSON/games.json'))['games']
 ok, missing = 0, []
@@ -185,21 +234,48 @@ print(f"JSON, no folder   : {len(ids - dirs)}")
 for d in sorted(ids - dirs):
     print(f"  no folder       : {d}")
 
-fat = []
-for pat in ('assets/games/*/gameplay.*', 'assets/games/*/preview.*',
-            'assets/games/*/2gameplay.*', 'assets/background/*'):
-    for p in glob.glob(pat):
-        if os.path.isfile(p) and os.path.splitext(p)[1].lower() in ('.jpg', '.jpeg', '.png'):
-            fat.append(p)
-webp = glob.glob('assets/**/*.webp', recursive=True)
-print(f"Sources left      : {len(fat)} unoptimized, {len(webp)} .webp")
-if fat:
-    total = sum(os.path.getsize(f) for f in fat)
-    print(f"  unoptimized     : {total / 1048576:.1f} MB — run with --apply --prune")
-    for f in sorted(fat)[:10]:
-        print(f"    {f} ({os.path.getsize(f) / 1048576:.1f} MB)")
-    if len(fat) > 10:
-        print(f"    ... and {len(fat) - 10} more")
+raster = []
+for base in ('assets', 'images'):
+    if not os.path.isdir(base):
+        continue
+    for dirpath, dirnames, filenames in os.walk(base):
+        dirnames[:] = sorted(d for d in dirnames
+                             if d not in ('.git', 'node_modules', 'assets-optimized'))
+        for fn in sorted(filenames):
+            if os.path.splitext(fn)[1].lower() in RASTER:
+                raster.append(os.path.join(dirpath, fn))
+nonwebp = [p for p in raster if os.path.splitext(p)[1].lower() != '.webp']
+recognized = [p for p in nonwebp if is_recognized(p)]
+ignored = [p for p in nonwebp if not is_recognized(p)]
+mismatched = []
+if HAVE_IDENTIFY:
+    for p in nonwebp:
+        real = real_format(p)
+        expected = EXPECTED.get(os.path.splitext(p)[1].lower())
+        if expected and real not in expected and real not in ('?', 'unreadable'):
+            mismatched.append((p, real))
+
+
+def mbs(files):
+    return sum(os.path.getsize(f) for f in files) / 1048576
+
+
+print(f"Sources left      : {len(nonwebp)} non-WebP, {len(raster) - len(nonwebp)} .webp")
+if nonwebp:
+    print(f"  non-WebP total  : {mbs(nonwebp):.1f} MB")
+    print(f"  recognized      : {len(recognized)} ({mbs(recognized):.1f} MB) — will be encoded")
+    for f in sorted(recognized):
+        print(f"    {f} ({os.path.getsize(f) / 1048576:.2f} MB)")
+    print(f"  ignored         : {len(ignored)} ({mbs(ignored):.1f} MB) — no rule picks these up")
+    for f in sorted(ignored, key=os.path.getsize, reverse=True)[:25]:
+        print(f"    {f} ({os.path.getsize(f) / 1048576:.2f} MB, actual: {real_format(f)})")
+    if len(ignored) > 25:
+        print(f"    ... and {len(ignored) - 25} more")
+    print(f"Format mismatches : {len(mismatched)}")
+    for f, real in mismatched[:10]:
+        print(f"    {f} (actual: {real})")
+    if len(mismatched) > 10:
+        print(f"    ... and {len(mismatched) - 10} more")
 
 legacy = []
 for f in sorted(glob.glob('*.html')) + sorted(glob.glob('scripts/*.js')) + ['JSON/games.json']:
@@ -217,6 +293,82 @@ if bg:
     print(f"Backgrounds       : {bg[0]} .. {bg[-1]} ({len(bg)} files)")
 PY
 }
+
+# ---------------------------------------------------------------------------
+# --list-nonwebp: flat list of every non-WebP image, no encoding
+# ---------------------------------------------------------------------------
+run_list_nonwebp() {
+  if ! command -v python3 >/dev/null 2>&1; then
+    echo "--list-nonwebp needs python3." >&2
+    return 1
+  fi
+  python3 - "$ONLY" <<'PY'
+import os, shutil, subprocess, sys
+
+RASTER = {'.jpg', '.jpeg', '.png', '.webp', '.gif', '.bmp',
+          '.tif', '.tiff', '.avif', '.ico', '.heic', '.heif', '.jxl'}
+ONLY = sys.argv[1] if len(sys.argv) > 1 else ''
+HAVE_IDENTIFY = shutil.which('identify') is not None
+
+
+def is_recognized(p):
+    parts = p.split(os.sep)
+    ext = os.path.splitext(p)[1].lower()
+    if len(parts) == 4 and parts[0] == 'assets' and parts[1] == 'games':
+        stem = os.path.splitext(parts[3])[0].lower()
+        return stem in ('gameplay', 'preview', '2gameplay') and ext in ('.jpg', '.jpeg', '.png')
+    if len(parts) == 3 and parts[0] == 'assets' and parts[1] == 'background':
+        return ext in ('.jpg', '.jpeg', '.png')
+    if len(parts) >= 3 and parts[0] == 'images':
+        if parts[1] in ('logo', 'categories'):
+            return ext == '.png'
+        if parts[1] == 'loading' and len(parts) == 3:
+            return ext == '.png'
+    return False
+
+
+def real_format(p):
+    if not HAVE_IDENTIFY:
+        return '?'
+    try:
+        out = subprocess.run(['identify', '-format', '%m', p],
+                             capture_output=True, text=True)
+        return out.stdout.strip() or 'unreadable'
+    except OSError:
+        return '?'
+
+
+files = []
+for base in ('assets', 'images'):
+    if not os.path.isdir(base):
+        continue
+    for dirpath, dirnames, filenames in os.walk(base):
+        dirnames[:] = sorted(d for d in dirnames
+                             if d not in ('.git', 'node_modules', 'assets-optimized'))
+        for fn in sorted(filenames):
+            if os.path.splitext(fn)[1].lower() not in RASTER:
+                continue
+            p = os.path.join(dirpath, fn)
+            if os.path.splitext(p)[1].lower() != '.webp' and ONLY in p:
+                files.append(p)
+
+print("=== NON-WEBP IMAGES ===")
+if not files:
+    print("none")
+    sys.exit(0)
+
+files.sort(key=os.path.getsize, reverse=True)
+for p in files:
+    marker = '' if is_recognized(p) else '  <- ignored'
+    print(f"{os.path.getsize(p) / 1048576:7.2f} MB  {p}  (actual: {real_format(p)}){marker}")
+print(f"Total: {len(files)} files, {sum(os.path.getsize(p) for p in files) / 1048576:.2f} MB")
+PY
+}
+
+if [ "$LIST" = 1 ]; then
+  run_list_nonwebp
+  exit 0
+fi
 
 if [ "$CHECK" = 1 ]; then
   run_check

@@ -160,7 +160,11 @@ nav a:hover {
 }
 
 .element-hover {
-  transition: all .5s cubic-bezier(0.39, 0.575, 0.565, 1);
+  transition:
+  transform .5s,
+  margin 1s,
+  border-color .6s
+  cubic-bezier(0.39, 0.575, 0.565, 1);
 }
 
 .element-hover:hover img {
@@ -168,13 +172,13 @@ nav a:hover {
   transform: scale(1.15);
 }
 
+.hover-list-element {
+  border: 2px solid transparent; 
+}
+
 .hover-list-element:hover {
   transform: translateY(-6%);
-  border: 1px solid var(--portal-blue);
-  margin-top: 1rem ;
-  margin-bottom: 1rem;
-  gap: 1rem;
-  
+  border: 2px solid var(--portal-blue);  
 }
 
 .portal_like {
@@ -398,4 +402,10 @@ img {
 .selectedWithKeyboard {
   border: 2px solid var(--portal-orange);
   background-color: #0b0d10;
+}
+
+.dropdown-item:hover {
+  margin-top: 1rem ;
+  margin-bottom: 1rem;
+  gap: 1rem;
 }

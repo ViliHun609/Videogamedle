@@ -43,5 +43,6 @@ const gameWImg = [
     "sekiro",
     "phantom-blade-zero",
     "white-knuckle",
-    "half-sword"
+    "half-sword",
+    "grand-theft-auto-vi"
 ];
