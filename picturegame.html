@@ -669,85 +669,11 @@ function changeGuessBars(win) {
 }
 
 
-// function addImage(file) {
-//   var element = document.createElement("div");
-//   element.className = "row";
-//   element.innerHTML = `<div class="cell image"><h2>Input</h2><img alt="Input image" draggable="false" title="Long-press to zoom-in"></div><div class="cell color"><h2>Output</h2><div class="box" aria-description="Most dominant color"></div><ul><li class="rgb"></li><li class="hex"></li><li class="hsl"></li></ul></div>`;
-
-//   var img = element.querySelector("img");
-
-//   img.src = URL.createObjectURL(file);
-//   img.onload = () => {
-//     var rgb = getAverageColor(img);
-//     var hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
-//     var rgbStr = `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
-//     var hexStr = `#${("0"+rgb.r.toString(16)).slice(-2)}${("0"+rgb.g.toString(16)).slice(-2)}${("0"+rgb.b.toString(16)).slice(-2)}`;
-//     var hslStr = `hsl(${Math.round(hsl.h * 360)}%, ${Math.round(hsl.s * 100)}%, ${Math.round(hsl.l * 100)}%)`;
-
-//     var box = element.querySelector(".box");
-//     box.style.backgroundColor = rgbStr;
-
-//     element.querySelector(".rgb").textContent = rgbStr;
-//     element.querySelector(".hex").textContent = hexStr;
-//     element.querySelector(".hsl").textContent = hslStr;
-//   };
-
-//   //document.getElementById("images").appendChild(element);
-// }
-
-function getVisibleColor(img) {
-  const parent = img.parentElement;
-  const pRect = parent.getBoundingClientRect();
-  const iRect = img.getBoundingClientRect(); // ← már scale-elt!
-
-  // Intersection (screen coords)
-  const left   = Math.max(pRect.left,   iRect.left);
-  const top    = Math.max(pRect.top,    iRect.top);
-  const right  = Math.min(pRect.right,  iRect.right);
-  const bottom = Math.min(pRect.bottom, iRect.bottom);
-
-  // Mekkora a scaled kép?
-  const scale = iRect.width / img.naturalWidth;
-
-  // Visszamappolás forrás-pixelbe
-  const sx = (left   - iRect.left) / scale;
-  const sy = (top    - iRect.top)  / scale;
-  const sw = (right  - left)       / scale;
-  const sh = (bottom - top)        / scale;
-
-  const canvas = document.createElement("canvas");
-  canvas.width  = Math.ceil(sw);
-  canvas.height = Math.ceil(sh);
-  const ctx = canvas.getContext("2d");
-  ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
-
-  const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-  let r = 0, g = 0, b = 0;
-  for (let i = 0; i < data.length; i += 4) {
-    r += data[i]; g += data[i+1]; b += data[i+2];
-  }
-  const n = data.length / 4;
-  return { r: Math.floor(r/n), g: Math.floor(g/n), b: Math.floor(b/n) };
-}   
-
-
-const img2 = document.querySelector("#game-img");
-img2.loading = "eager"; 
-img2.src = "/assets/games/subnautica/gameplay.webp";   
-img2.onload = () => {
-    
-    img2.style.transformOrigin = `0% 0%`;
-    img2.style.transform = `scale(10)`;
-    console.log(img2)
-    console.log(getVisibleColor(img2));
- 
-}
-
 async function startGame() {
   await loadGames();
   await scaleRandomly();
 }
-//startGame(); // IGY NEM MEGY A JATEK!!!
+startGame();
 
 
 </script>
