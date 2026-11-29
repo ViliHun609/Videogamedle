@@ -9,19 +9,17 @@
 <link rel="shortcut icon" href="./images/logo/logo.png" type="image/x-icon">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 <style>
-  :root { box-sizing: border-box; }
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes scaleIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
-  .modal-backdrop { animation: fadeIn 0.2s ease-out; }
-  .modal-box { animation: scaleIn 0.25s ease-out; }
+  /* Nehézségválasztó kockák: narancs keret egérrel fölé víve (ugyanaz a szín, mint a footer kerete) */
+  .choice-box { border: 2px solid transparent; transition: border-color 0.2s ease; }
+  .choice-box:hover, .choice-box:focus-visible { border-color: var(--portal-orange); }
 </style>
 </head>
-<body class="h-full w-full flex flex-col">
-<script src="./scripts/shared_background_chooser.js"></script>
-<script src="./scripts/playedGamesStorage.js" defer></script>
+<body class="min-h-screen h-fit flex flex-col">
+    <script src="./scripts/shared_background_chooser.js" defer></script>
+    <script src="./scripts/playedGamesStorage.js" defer></script>
 
 <header class="shrink-0">
-    <nav class="w-full z-20 ink-wash">
+    <nav class="w-full z-20 ink-wash mb-4">
         <div class="max-w-screen grid grid-cols-3 items-center mx-auto p-4">
 
             <a href="./index.html" class="flex items-center space-x-3 rtl:space-x-reverse">
@@ -56,13 +54,16 @@
 
 
 </header>
-<main class="w-screen text-center mt-8">
-    <h1 class="pb-2 text-5xl uppercase portal_like">Guessgamedle</h1>
-    <h2 class="pb-20">Guess the game based on the details of your table of incorrect guesses</h2>
+<main class="w-full text-center relative">
+
+  <h1 class="pb-2 text-5xl uppercase portal_like">Guessgamedle</h1>
+  <h2 class="pb-2">Guess the game based on the details of your table of incorrect guesses</h2>
+  <h2 class="pb-6">Unsure what to choose from? <a href="./gamelist.html" class="font-medium hover:underline" id="subpage-link">Here is the list</a></h2>
 
   <div class="flex-1 min-h-0 flex flex-col items-center justify-center w-full gap-4">
-    <p id="resultMessage" class="message-box win-box hidden bg-green-50 border border-green-300 rounded-xl shadow-sm px-5 py-3 text-2xl font-bold text-green-600 text-center"></p>
-    <p id="invalidMessage" class="message-box error-box hidden bg-red-50 border border-red-300 rounded-xl shadow-sm px-4 py-2 text-lg font-semibold text-red-600 text-center">Invalid title</p>
+    <p id="resultMessage" class="message-box win-box hidden ink-wash w-fit mb-4 rounded-2xl p-4 text-xl font-bold text-green-500"></p>
+    <p id="guessCounter" class="message-box counter-box hidden ink-wash w-fit mb-4 rounded-full px-4 py-2 text-sm"></p>
+    <p id="invalidMessage" class="message-box error-box hidden ink-wash w-fit mb-4 rounded-2xl p-4 text-red-500">Invalid title</p>
   </div>
 
   
@@ -70,9 +71,9 @@
   <div class="mx-auto text-center justify-end w-full max-w-3xl">
     <div class="relative w-full">
       <ul id="autocompleteList"
-        class="hidden absolute top-full left-0 mt-2 w-full max-h-48 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-lg text-left z-10">
+        class="hidden absolute top-full left-0 mt-2 w-full max-h-72 overflow-y-auto space-y-1 text-left z-10">
       </ul>
-      <input id="guessInput" type="text" autocomplete="off" placeholder="Guess here..." class="w-full px-4 py-2 rounded-full focus:outline-none" style="color: black;">
+      <input id="guessInput" type="text" autocomplete="off" placeholder="Guess here..." class="w-full ink-wash h-12 m-auto rounded-xl p-4">
     </div>
   </div>
 
@@ -90,39 +91,38 @@
   </div>
 
   <!-- Modal -->
-  <div id="modalBackdrop" class="modal-backdrop fixed inset-0 bg-slate-900/50 flex items-center justify-center p-4 z-50">
-    <div class="modal-box bg-slate-900 rounded-2xl shadow-xl max-w-2xl w-full p-8 relative">
-      <h2 class="text-3xl font-bold text-slate-200 mb-3">Mode selected</h2>
-      <p class="text-slate-600 text-lg mb-6">
-        Choose a difficulty setting
-      </p>
+  <div id="modalBackdrop" class="fixed inset-0 z-20 flex justify-center ink-wash-minimal p-4">
+    <div class="w-full max-w-2xl h-fit m-auto flex flex-col p-8 rounded-3xl gap-6 ink-wash" id="difficulty-card">
+      <b class="text-xl">Mode selected</b>
+      <span class="opacity-70">Choose a difficulty setting</span>
 
-      <div class="grid grid-cols-3 gap-4 mb-8">
+      <div class="grid grid-cols-3 gap-4">
         <button type="button" data-choice="1"
-          class="choice-box flex flex-col items-center justify-center text-center p-5 min-h-45 rounded-xl border-2 border-slate-200 hover:border-slate-400 transition">
-          <span class="choice-title font-semibold text-slate-500 text-base mb-2">Reduced</span>
-          <span class="choice-desc text-sm text-slate-400 leading-snug">The games pool is reduced to recent and popular games.</span>
+          class="choice-box flex flex-col items-center justify-center text-center p-5 min-h-45 rounded-xl ink-wash element-hover">
+          <span class="choice-title font-bold text-base mb-2">Reduced</span>
+          <span class="choice-desc text-sm opacity-70 leading-snug">The games pool is reduced to recent and popular games.</span>
         </button>
         <button type="button" data-choice="2"
-          class="choice-box flex flex-col items-center justify-center text-center p-5 min-h-45 rounded-xl border-2 border-slate-200 hover:border-slate-400 transition">
-          <span class="choice-title font-semibold text-slate-500 text-base mb-2">Less Reduced</span>
-          <span class="choice-desc text-sm text-slate-400 leading-snug">The reduced games pool is expanded with games that are a bit old but not forgotten.</span>
+          class="choice-box flex flex-col items-center justify-center text-center p-5 min-h-45 rounded-xl ink-wash element-hover">
+          <span class="choice-title font-bold text-base mb-2">Less Reduced</span>
+          <span class="choice-desc text-sm opacity-70 leading-snug">The reduced games pool is expanded with games that are a bit old but not forgotten.</span>
         </button>
         <button type="button" data-choice="3"
-          class="choice-box flex flex-col items-center justify-center text-center p-5 min-h-45 rounded-xl border-2 border-slate-200 hover:border-slate-400 transition">
-          <span class="choice-title font-semibold text-slate-500   text-base mb-2">True Videogamedle</span>
-          <span class="choice-desc text-sm text-slate-400 leading-snug">The intended difficulty. It includes every game that the list has.</span>
+          class="choice-box flex flex-col items-center justify-center text-center p-5 min-h-45 rounded-xl ink-wash element-hover">
+          <span class="choice-title font-bold text-base mb-2">True Videogamedle</span>
+          <span class="choice-desc text-sm opacity-70 leading-snug">The intended difficulty. It includes every game that the list has.</span>
         </button>
       </div>
     </div>
   </div>
 </main>
-<footer class="py-4 text-center text-xs w-full flex items-center justify-center h-fit">
-<p class="text-sm tracking-wide w-1/6 border-2 rounded-md h-fit content-center p-4 ink-wash portal_like_animation" style="border: 1px solid var(--portal-orange);">
+<footer class="py-4 text-center text-xs w-full flex items-center justify-center h-fit mt-auto">
+<p class="text-sm tracking-wide w-fit border-2 rounded-md h-fit content-center p-4 ink-wash portal_like_animation" style="border: 1px solid var(--portal-orange);">
+    
     Take a look at the project on GitHub
+    
 	<a class="underline font-bold" href="https://github.com/ViliHun609/Videogamedle" target="_blank">
-	here
-	<svg class="footer-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 14v4.833A1.166 1.166 0 0 1 16.833 20H5.167A1.167 1.167 0 0 1 4 18.833V7.167A1.166 1.166 0 0 1 5.167 6h4.618m4.447-2H20v5.768m-7.889 2.121 7.778-7.778"/></svg>
+	<i class="bi bi-github">here</i>
 	</a>
 </p>
 </footer>
@@ -216,7 +216,7 @@
 
         allGames = data.games
           .filter(item => item.name)
-          .map(item => ({ id: item.id, title: item.name, image: (item.images && item.images.preview) || '' }));
+          .map(item => ({ id: item.id, title: item.name, image: (item.images && item.images.preview) || '', year: item.releaseYear ?? '' }));
 
         dailyGames = pickDailyGames(data.games);
         console.log('Mai napi játékok nehézségenként:', dailyGames);
@@ -234,20 +234,26 @@
       }
       matches.forEach((game, index) => {
         const li = document.createElement('li');
-        li.className = 'flex items-center gap-3 px-4 py-2 cursor-pointer hover:bg-slate-100 text-slate-700'
-          + (index === activeIndex ? ' bg-slate-200' : '');
+        li.className = 'dropdown-item ink-wash flex items-center gap-3 px-4 py-2 rounded-xl element-hover hover-list-element cursor-pointer'
+          + (index === activeIndex ? ' selectedWithKeyboard' : '');
 
         const img = document.createElement('img');
         img.src = game.image;
         img.alt = game.title;
-        img.className = 'w-10 h-10 object-cover rounded-md bg-slate-200 flex-shrink-0';
+        img.className = 'w-12 h-12 rounded-lg object-cover shrink-0';
         img.onerror = () => { img.style.visibility = 'hidden'; };
 
-        const span = document.createElement('span');
-        span.textContent = game.title;
+        const title = document.createElement('h3');
+        title.className = 'font-bold leading-none pointer-events-none';
+        title.textContent = game.title;
+
+        const year = document.createElement('span');
+        year.className = 'text-sm opacity-70 ml-auto pointer-events-none';
+        year.textContent = game.year;
 
         li.appendChild(img);
-        li.appendChild(span);
+        li.appendChild(title);
+        li.appendChild(year);
 
         li.addEventListener('mouseenter', () => {
           activeIndex = index;
@@ -271,7 +277,7 @@
     function updateActiveSuggestion(scroll = true) {
       const items = autocompleteList.children;
       for (let i = 0; i < items.length; i++) {
-        items[i].classList.toggle('bg-slate-200', i === activeIndex);
+        items[i].classList.toggle('selectedWithKeyboard', i === activeIndex);
       }
       if (scroll && items[activeIndex]) {
         items[activeIndex].scrollIntoView({ block: 'nearest' });
@@ -303,6 +309,8 @@
     // Találgatás ellenőrzése
     const resultMessage = document.getElementById('resultMessage');
     const invalidMessage = document.getElementById('invalidMessage');
+    const guessCounter = document.getElementById('guessCounter');
+    let guessCount = 0; // érvényes tippek száma (a nyertes tipp is beleszámít)
     const guessHistory = document.getElementById('guessHistory');
     const guessHistoryBody = document.getElementById('guessHistoryBody');
 
@@ -405,6 +413,8 @@
         return;
       }
 
+      guessCount++; // csak érvényes játékra tett tipp számít
+
       // Csak akkor "Nyertél", ha pontosan a JELENLEG kiválasztott nehézséghez kisorsolt
       // játékot találta el (id alapján) - egy másik nehézségben kisorsolt játék még ha
       // véletlenül el is találná, nem számít győzelemnek.
@@ -412,6 +422,8 @@
         addGuessRow(guessedGame); // a sorsolt játék adatai is bekerülnek a listába (minden rubrika zöld)
         resultMessage.textContent = `You won! The selected game was: ${game.name}`;
         resultMessage.classList.remove('hidden');
+        guessCounter.textContent = `You got it in ${guessCount} ${guessCount === 1 ? 'guess! Wow!' : 'guesses.'}`;
+        guessCounter.classList.remove('hidden');
         autocompleteList.classList.add('hidden');
         guessInput.parentElement.classList.add('hidden');
 
