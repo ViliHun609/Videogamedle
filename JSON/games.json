@@ -1478,6 +1478,188 @@
       },
       "audio": null,
       "funFacts": []
+    },
+    {
+      "id": "morbid-metal",
+      "name": "Morbid Metal",
+      "releaseYear": 2026,
+      "developer": "SCREEN JUICE",
+      "publisher": "Ubisoft",
+      "genre": [
+        "Hack and Slash",
+        "Roguelike",
+        "Action-Adventure"
+      ],
+      "platform": [
+        "PC"
+      ],
+      "difficulty": 3,
+      "images": {
+        "preview": "/assets/games/morbid-metal/preview.webp",
+        "gameplay": "/assets/games/morbid-metal/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "human-fall-flat",
+      "name": "Human Fall Flat",
+      "releaseYear": 2016,
+      "developer": "No Brakes Games",
+      "publisher": "Curve Games",
+      "genre": [
+        "Physics-based",
+        "Co-op",
+        "Puzzle-Platformer"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox",
+        "Nintendo"
+      ],
+      "difficulty": 2,
+      "images": {
+        "preview": "/assets/games/human-fall-flat/preview.webp",
+        "gameplay": "/assets/games/human-fall-flat/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "outlast",
+      "name": "Outlast",
+      "releaseYear": 2013,
+      "developer": "Red Barrels",
+      "publisher": "Red Barrels",
+      "genre": [
+        "Horror",
+        "Survival"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 2,
+      "images": {
+        "preview": "/assets/games/outlast/preview.webp",
+        "gameplay": "/assets/games/outlast/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "outlast-2",
+      "name": "Outlast 2",
+      "releaseYear": 2017,
+      "developer": "Red Barrels",
+      "publisher": "Red Barrels",
+      "genre": [
+        "Horror",
+        "Survival"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 2,
+      "images": {
+        "preview": "/assets/games/outlast-2/preview.webp",
+        "gameplay": "/assets/games/outlast-2/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "ultrakill",
+      "name": "Ultrakill",
+      "releaseYear": 2020,
+      "developer": "Hakita",
+      "publisher": "New Blood Interactive",
+      "genre": [
+        "FPS",
+        "Boomer Shooter"
+      ],
+      "platform": [
+        "PC"
+      ],
+      "difficulty": 2,
+      "images": {
+        "preview": "/assets/games/ultrakill/preview.webp",
+        "gameplay": "/assets/games/ultrakill/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "lethal-company",
+      "name": "Lethal Company",
+      "releaseYear": 2023,
+      "developer": "Zeekerss",
+      "publisher": "Zeekerss",
+      "genre": [
+        "Co-op",
+        "Horror"
+      ],
+      "platform": [
+        "PC"
+      ],
+      "difficulty": 1,
+      "images": {
+        "preview": "/assets/games/lethal-company/preview.webp",
+        "gameplay": "/assets/games/lethal-company/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "dying-light-the-beast",
+      "name": "Dying Light: The Beast",
+      "releaseYear": 2025,
+      "developer": "Techland",
+      "publisher": "Techland",
+      "genre": [
+        "Physics-based",
+        "Realistic"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 1,
+      "images": {
+        "preview": "/assets/games/dying-light-the-beast/preview.webp",
+        "gameplay": "/assets/games/dying-light-the-beast/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "sleeping-dogs",
+      "name": "Sleeping Dogs",
+      "releaseYear": 2012,
+      "developer": "United Front Games",
+      "publisher": "Square Enix",
+      "genre": [
+        "Open World",
+        "Beat 'em up"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox",
+        "macOS"
+      ],
+      "difficulty": 3,
+      "images": {
+        "preview": "/assets/games/sleeping-dogs/preview.webp",
+        "gameplay": "/assets/games/sleeping-dogs/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
     }
   ]
 }
