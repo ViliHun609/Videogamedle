@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Videogamedle</title>
@@ -8,7 +9,6 @@
   <link rel="shortcut icon" href="./images/logo/logo.png" type="image/x-icon">
 
   
-  <script src="./scripts/staticgameWImg.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 </head>
 
@@ -53,6 +53,67 @@
 
 </header>
 
+<main class="w-full text-center relative">
+
+    <div class="fixed inset-0 z-20 flex justify-center ink-wash-minimal hidden" id="winnerDiv">
+        <!-- winner card here -->
+    </div>
+
+    <div class="fixed inset-0 z-20 flex justify-center ink-wash-minimal hidden" id="loserDiv">
+        <!-- loser card here -->
+    </div>
+
+  <h1 class="pb-2 text-5xl uppercase portal_like">Audiogamedle</h1>
+  <h2 class="pb-2">Guess the game based on the audio clip</h2>
+  <h2 class="pb-6">Unsure what to choose from? <a href="./gamelist.html" class="font-medium hover:underline" id="subpage-link">Here is the list</a></h2>
+
+  <div class="grid-cols-1 grid items-center gap-8">
+
+    <div id="lockedGame">
+        <!-- locked game text -->
+    </div>
+
+    <!-- Audio player -->
+    <div class="align-center m-auto w-4/12 rounded-md ink-wash border-4 relative p-4 flex flex-col gap-3" id="audio-player">
+        <audio id="game-audio" preload="metadata"></audio>
+
+        <div class="flex items-center gap-4">
+            <button type="button" id="playPauseBtn" class="ink-wash element-hover w-12 h-12 shrink-0 rounded-full flex items-center justify-center" aria-label="Play">
+                <i class="bi bi-play-fill text-2xl" id="playPauseIcon"></i>
+            </button>
+            <input type="range" id="seekBar" class="w-full" min="0" max="1000" value="0" step="1" aria-label="Seek" style="accent-color: var(--portal-orange);">
+            <span id="audioTime" class="text-sm opacity-70 whitespace-nowrap">0:00 / 0:00</span>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 text-sm opacity-70">
+            <i class="bi bi-volume-up-fill" id="volumeIcon"></i>
+            <input type="range" id="volumeBar" class="w-24" min="0" max="1" step="0.05" value="1" aria-label="Volume" style="accent-color: var(--portal-orange);">
+        </div>
+    </div>
+
+    <div id="guess-bars" class="w-4/12 m-auto gap-2 flex">
+      <span class="guessBar"></span>
+      <span class="guessBar"></span>
+      <span class="guessBar"></span>
+      <span class="guessBar"></span>
+      <span class="guessBar"></span>
+    </div>
+
+    <div class="">
+
+        <div id="searchbar-div" class="">
+            <input type="text" class="w-1/4 ink-wash h-12 m-auto rounded-xl p-4" id="searchbar" placeholder="Enter the name of the game you hear in the audio clip">
+        </div>
+
+        <div id="searchFilter" class="flex flex-col gap-1 w-1/4 mx-auto mb-2 p-4 h-fit">
+        <!-- Searched games go here -->
+        </div>
+
+    </div>
+  </div>
+
+</main>
+
 <footer class="py-4 text-center text-xs w-full flex items-center justify-center h-fit mt-auto">
 <p class="text-sm tracking-wide w-fit border-2 rounded-md h-fit content-center p-4 ink-wash portal_like_animation" style="border: 1px solid var(--portal-orange);">
     
@@ -64,5 +125,378 @@
 </p>
 </footer>
 
+
+<script>
+
+function random(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+// --------------------------------------------------
+// állapot
+let selectedGame = null;
+let guesses = 0;
+const maxGuesses = 5;
+let win = 0;
+let lost = 0;
+
+let allGames = [];
+let guesserList = [];
+
+// elemek
+const searchbar = document.querySelector("#searchbar");
+searchbar.value = "";
+const searchFilter = document.querySelector("#searchFilter");
+const lockedGameDiv = document.querySelector("#lockedGame");
+const winnerDiv = document.querySelector("#winnerDiv");
+const loserDiv = document.querySelector("#loserDiv");
+const guessBars = document.querySelectorAll(".guessBar");
+
+// --------------------------------------------------
+// játékok betöltése + a játék kisorsolása (csak olyan játék jöhet, aminek van hangja)
+
+// az "audio" mező a games.json-ban egy fájlútvonal (szöveg), ahogy az images mezők is
+function getAudioSrc(game) {
+  return typeof game.audio === "string" && game.audio !== "" ? game.audio : null;
+}
+
+async function loadGames() {
+  const response = await fetch('./JSON/games.json');
+  const data = await response.json();
+
+  allGames = data.games;
+  guesserList = [...allGames];
+
+  const playableGames = allGames.filter(game => getAudioSrc(game));
+
+  if (playableGames.length === 0) {
+    showNotice("No audio clips are available yet");
+    return data;
+  }
+
+  selectedGame = playableGames[random(0, playableGames.length - 1)];
+  audio.src = getAudioSrc(selectedGame);
+
+  return data;
+}
+
+// hibaüzenet + minden bemenet letiltása
+function showNotice(text) {
+  lockedGameDiv.innerHTML =
+  `
+  <b class="ink-wash w-fit m-auto rounded-2xl p-4 text-red-500" id="noticeText">${text}</b>
+  `
+  searchbar.disabled = true;
+  playPauseBtn.disabled = true;
+  seekBar.disabled = true;
+}
+
+// --------------------------------------------------
+// hanglejátszó
+const audio = document.querySelector("#game-audio");
+const playPauseBtn = document.querySelector("#playPauseBtn");
+const playPauseIcon = document.querySelector("#playPauseIcon");
+const seekBar = document.querySelector("#seekBar");
+const audioTime = document.querySelector("#audioTime");
+const volumeBar = document.querySelector("#volumeBar");
+const volumeIcon = document.querySelector("#volumeIcon");
+
+let isSeeking = false;
+
+function formatTime(seconds) {
+  if (!isFinite(seconds)) return "0:00";
+  const m = Math.floor(seconds / 60);
+  const s = Math.floor(seconds % 60);
+  return `${m}:${String(s).padStart(2, "0")}`;
+}
+
+function updateTimeDisplay() {
+  audioTime.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+}
+
+playPauseBtn.addEventListener("click", () => {
+  if (audio.paused) {
+    audio.play().catch(err => console.log("Playback failed:", err));
+  } else {
+    audio.pause();
+  }
+});
+
+audio.addEventListener("play", () => {
+  playPauseIcon.className = "bi bi-pause-fill text-2xl";
+  playPauseBtn.setAttribute("aria-label", "Pause");
+});
+
+function showPlayIcon() {
+  playPauseIcon.className = "bi bi-play-fill text-2xl";
+  playPauseBtn.setAttribute("aria-label", "Play");
+}
+audio.addEventListener("pause", showPlayIcon);
+audio.addEventListener("ended", () => {
+  showPlayIcon();
+  seekBar.value = 0;
+  audio.currentTime = 0;
+  updateTimeDisplay();
+});
+
+audio.addEventListener("loadedmetadata", updateTimeDisplay);
+
+audio.addEventListener("timeupdate", () => {
+  if (!isSeeking && audio.duration) {
+    seekBar.value = (audio.currentTime / audio.duration) * Number(seekBar.max);
+  }
+  updateTimeDisplay();
+});
+
+audio.addEventListener("error", () => {
+  audioTime.textContent = "Audio unavailable";
+  playPauseBtn.disabled = true;
+  seekBar.disabled = true;
+});
+
+// tekerés
+seekBar.addEventListener("pointerdown", () => { isSeeking = true; });
+window.addEventListener("pointerup", () => { isSeeking = false; });
+seekBar.addEventListener("input", () => {
+  if (audio.duration) {
+    audio.currentTime = (Number(seekBar.value) / Number(seekBar.max)) * audio.duration;
+    updateTimeDisplay();
+  }
+});
+
+// hangerő
+volumeBar.addEventListener("input", () => {
+  audio.volume = Number(volumeBar.value);
+  volumeIcon.className = audio.volume === 0 ? "bi bi-volume-mute-fill" : "bi bi-volume-up-fill";
+});
+
+// --------------------------------------------------
+// searchbar
+const MAX_RESULTS = 4;
+let results = [];   // handleKeys() is használja
+let arrowIndex = 0;
+
+function testsearch() {
+  const search = searchbar.value.toLowerCase();
+
+  results = guesserList
+    .filter(game => game.name.toLowerCase().includes(search))
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  arrowIndex = 0;
+  displayGamesFilter(results);
+}
+
+function handleKeys(e) {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    submitGuess(results[arrowIndex]);
+  } else if (e.key === "Escape") {
+    searchbar.value = "";
+    document.activeElement.blur();
+  } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    ArrowSelect(e.key);
+  }
+}
+
+function ArrowSelect(direction) {
+  const visible = Math.min(results.length, MAX_RESULTS);
+  if (visible === 0) return;
+
+  if (direction === "ArrowUp") {
+    arrowIndex = (arrowIndex - 1 + visible) % visible;
+  } else {
+    arrowIndex = (arrowIndex + 1) % visible;
+  }
+  displayGamesFilter(results);
+}
+
+function displayGamesFilter(games) {
+  searchFilter.innerHTML = "";
+
+  for (let i = 0; i < games.length && i < MAX_RESULTS; i++) {
+    const game = games[i];
+
+    const gameChild = document.createElement("a");
+    gameChild.classList.add("searchItem");
+    gameChild.innerHTML =
+    `
+        <div id="${i}" class="dropdown-item ink-wash flex items-center gap-3 px-4 py-2 rounded-xl element-hover hover-list-element ${arrowIndex === i ? "selectedWithKeyboard" : ""}">
+                <img src="${game.images.preview}" alt="" class="w-12 h-12 rounded-lg">
+                <h3 class="font-bold leading-none pointer-events-none">${game.name}</h3>
+                <span class="text-sm opacity-70 ml-auto pointer-events-none">${game.releaseYear}</span>
+        </div>
+    `;
+
+    gameChild.addEventListener("click", (e) => {
+      e.preventDefault();
+      submitGuess(game);
+    });
+
+    searchFilter.appendChild(gameChild);
+  }
+}
+
+searchbar.addEventListener("input", testsearch);
+searchbar.addEventListener("keydown", handleKeys);
+searchbar.addEventListener("focus", testsearch);
+
+// --------------------------------------------------
+// guessing
+
+// egy tipp leadása (Enter vagy kattintás): kiértékelés, a megtippelt játék kikerül a listából
+function submitGuess(game) {
+  if (!game || !selectedGame || searchbar.disabled) return;
+
+  guessCurrentGame(game);
+  guesserList = guesserList.filter(g => g.id !== game.id);
+
+  if (searchbar.disabled) {   // vége a játéknak
+    searchFilter.innerHTML = "";
+    return;
+  }
+  testsearch();
+}
+
+function guessCurrentGame(guessedGame) {
+  if (guessedGame.id === selectedGame.id) {
+    win = 1;
+    guess();
+    lockGame();
+    winnerOverlay();
+
+    changeGuessBars(win);
+
+    localStorage.setItem("playedAudioGame", true);
+    if (typeof currentDate !== "undefined") {
+      localStorage.setItem("lastDatePlayed", currentDate);
+    }
+    return;
+
+  } else {
+    guess();
+    changeGuessBars();
+
+    localStorage.setItem("playedAudioGame", false);
+  }
+
+  if (guesses >= maxGuesses) {
+    lost = 1;
+    lockGame();
+    loserOverlay();
+  }
+}
+
+function guess() {
+  guesses++;
+}
+
+// guessbars
+function changeGuessBars(win) {
+  if (win === 1) {
+    guessBars[guesses - 1].classList.add("win");
+    return;
+  }
+  guessBars[guesses - 1].classList.add("wrong");
+}
+
+// --------------------------------------------------
+// overlays
+let type = "";
+
+function revealMarkup() {
+  return `
+            <div class="relative w-full overflow-hidden rounded-3xl">
+                <img src="${selectedGame.images.preview}" alt="preview picture of ${selectedGame.name}" class="w-full h-fit">
+                <div class="absolute w-full bottom-0 ink-wash px-4 py-3">
+                    <span class="block text-xs uppercase tracking-wider opacity-70">The game was</span>
+                    <b class="block text-lg font-secondary">${selectedGame.name}</b>
+                </div>
+            </div>
+  `;
+}
+
+function overlayButtonsMarkup() {
+  return `
+            <div class="w-full mt-auto flex justify-center p-4 text-center">
+                <a class="w-fit h-12 rounded-tl-xl rounded-bl-xl flex items-center justify-center overlayBtnLeft p-4" href="./index.html">Homepage</a>
+                <button class="w-fit h-12 rounded-tr-xl rounded-br-xl flex items-center justify-center overlayBtnRight p-4" id="hideOverlayBtn">Hide overlay</button>
+            </div>
+  `;
+}
+
+function winnerOverlay() {
+  type = winnerDiv;
+  searchbar.value = "";
+  winnerDiv.classList.remove("hidden");
+
+  winnerDiv.innerHTML =
+  `
+        <div class="w-[25%] h-fit m-auto flex flex-col p-8 rounded-3xl gap-6 ink-wash" id="winner-card">
+            <b class="text-xl">You guessed correctly</b>
+
+            ${revealMarkup()}
+
+            <div class="-mt-2 flex items-center justify-center gap-2">
+                <span class="text-[10px] uppercase tracking-[0.2em] opacity-80">You got it in</span>
+                <span class="ink-wash inline-flex items-baseline gap-2 rounded-full px-4 py-2">
+                    <b class="text-xl leading-none">${guesses}</b>
+                    <span class="text-[8px] uppercase tracking-wider opacity-70">${guesses === 1 ? "guess" : "guesses"}</span>
+                </span>
+            </div>
+
+            ${overlayButtonsMarkup()}
+        </div>
+  `;
+  document.querySelector("#hideOverlayBtn").addEventListener("click", hideOverlay);
+}
+
+function loserOverlay() {
+  type = loserDiv;
+  searchbar.value = "";
+  loserDiv.classList.remove("hidden");
+
+  loserDiv.innerHTML =
+  `
+        <div class="w-[25%] h-fit m-auto flex flex-col p-8 rounded-3xl gap-6 ink-wash" id="loser-card">
+            <b class="text-xl">You have lost</b>
+
+            ${revealMarkup()}
+
+            ${overlayButtonsMarkup()}
+        </div>
+  `;
+  document.querySelector("#hideOverlayBtn").addEventListener("click", hideOverlay);
+}
+
+function hideOverlay() {
+  type.innerHTML = "";
+  type.classList.add("hidden");
+  searchFilter.innerHTML = "";
+}
+
+// a játék állapotának lefagyasztása
+function lockGame() {
+  searchbar.disabled = true;
+  lockedGameDiv.innerHTML +=
+  `
+  <b class="ink-wash w-fit m-auto rounded-2xl p-4 text-red-500" id="lockedGameText">The game is locked, you have already completed it for today</b>
+
+  `
+}
+
+// --------------------------------------------------
+async function startGame() {
+  try {
+    await loadGames();
+  } catch (error) {
+    console.error(error);
+    showNotice("Could not load the games list");
+  }
+}
+startGame();
+
+</script>
 </body>
 </html>
