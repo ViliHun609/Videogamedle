@@ -52,9 +52,9 @@
 
 <main class="w-8/12 mx-auto px-4 py-10 flex flex-col gap-6">
 
-<section class="grid grid-cols-4 gap-8 place-content-center">
+<section class="grid grid-cols-3 gap-8 place-content-center">
 
-    <section class="grid grid-cols-1 gap-4">
+    <section class="grid grid-cols-1 gap-4 type-card">
         <div class="ink-wash rounded-2xl p-5">
           <p id="gamesStat" class="text-4xl font-bold w-fit">0</p>
           <p class="text-xs tracking-widest opacity-60 w-fit">GAMES</p>
@@ -62,60 +62,94 @@
     </section>
 
 
-    <section class="grid grid-cols-1 gap-4">
+    <section class="grid grid-cols-1 gap-4 type-card">
         <div class="ink-wash rounded-2xl p-5">
           <p id="devStat" class="text-4xl font-bold w-fit">0</p>
-          <p class="text-xs tracking-widest opacity-60 w-fit">Developepr</p>
+          <p class="text-xs tracking-widest opacity-60 w-fit uppercase">Developers</p>
         </div>
     </section>
 
     
-    <section class="grid grid-cols-1 gap-4">
+    <section class="grid grid-cols-1 gap-4 type-card">
         <div class="ink-wash rounded-2xl p-5">
-          <p id="statGames" class="text-4xl font-bold w-fit">10</p>
-          <p class="text-xs tracking-widest opacity-60 w-fit">genre</p>
+          <p id="genreStat" class="text-4xl font-bold w-fit">10</p>
+          <p class="text-xs tracking-widest opacity-60 w-fit">Genre</p>
         </div>
     </section>
 
-    
-    <section class="grid grid-cols-1 gap-4">
-        <div class="ink-wash rounded-2xl p-5">
-          <p id="imgStat" class="text-4xl font-bold w-fit">6510</p>
-          <p class="text-xs tracking-widest opacity-60 w-fit">images</p>
-        </div>
-    </section>
 
 </section>
 
 <section class="grid grid-cols-2 gap-6">
 
-    <div class="ink-wash rounded-2xl p-6">
+    <div class="ink-wash rounded-2xl p-6 type-card">
       <h2 class="text-2xl font-bold mb-4">GAMES</h2>
 
 
       <div class="flex items-center gap-4 mb-3">
         <span class="w-24 text-sm">2000s</span>
         <div class="flex-1 h-3 rounded-full bg-white/20">
-          <div class="h-3 rounded-full bg-yellow-400" style="width: 80%"></div>
+          <div class="h-3 rounded-full bg-yellow-400" style="width: 80%" id="year2000-bar"></div>
         </div>
-        <span class="w-8 text-right text-sm opacity-70">25</span>
+        <span class="w-8 text-right text-sm opacity-70" id="year2000-pct">25</span>
       </div>
     </div>
 
-    <div class="ink-wash rounded-2xl p-6">
+    <div class="ink-wash rounded-2xl p-6 type-card">
       <h2 class="text-2xl font-bold mb-4">PLATFORM</h2>
 
 
       <div class="flex items-center gap-4 mb-3">
         <span class="w-24 text-sm">PC</span>
         <div class="flex-1 h-3 rounded-full bg-white/20">
-          <div class="h-3 rounded-full bg-yellow-400" style="width: 80%"></div>
+          <div class="h-3 rounded-full bg-sky-400 bar-fill" style="width: 0%" id="platformPC"></div>
         </div>
-        <span class="w-8 text-right text-sm opacity-70">25</span>
+        <span class="w-8 text-right text-sm opacity-70" id="PCNumber">25</span>
       </div>
+
+      <div class="flex items-center gap-4 mb-3">
+        <span class="w-24 text-sm">PlayStation</span>
+        <div class="flex-1 h-3 rounded-full bg-white/20">
+          <div class="h-3 rounded-full bg-blue-400 bar-fill" style="width: 0%" id="platformPS"></div>
+        </div>
+        <span class="w-8 text-right text-sm opacity-70" id="PSNumber">25</span>
+      </div>
+
+      <div class="flex items-center gap-4 mb-3">
+        <span class="w-24 text-sm">Xbox</span>
+        <div class="flex-1 h-3 rounded-full bg-white/20">
+          <div class="h-3 rounded-full bg-emerald-400 bar-fill" style="width: 0%" id="platformXBOX"></div>
+        </div>
+        <span class="w-8 text-right text-sm opacity-70" id="XBOXNumber">25</span>
+      </div>
+
+      <div class="flex items-center gap-4 mb-3">
+        <span class="w-24 text-sm">Nintendo</span>
+        <div class="flex-1 h-3 rounded-full bg-white/20">
+          <div class="h-3 rounded-full bg-rose-400 bar-fill" style="width: 0%" id="platformNINTENDO"></div>
+        </div>
+        <span class="w-8 text-right text-sm opacity-70" id="NINTENDONumber">25</span>
+      </div>
+
+      <div class="flex items-center gap-4 mb-3">
+        <span class="w-24 text-sm">macOS</span>
+        <div class="flex-1 h-3 rounded-full bg-white/20">
+          <div class="h-3 rounded-full bg-violet-400 bar-fill" style="width: 0%" id="platformMAC"></div>
+        </div>
+        <span class="w-8 text-right text-sm opacity-70" id="MACNumber">25</span>
+      </div>
+
+      <div class="flex items-center gap-4 mb-3">
+        <span class="w-24 text-sm">VR</span>
+        <div class="flex-1 h-3 rounded-full bg-white/20">
+          <div class="h-3 rounded-full bg-fuchsia-400 bar-fill" style="width: 0%" id="platformVR"></div>
+        </div>
+        <span class="w-8 text-right text-sm opacity-70" id="VRNumber">25</span>
+      </div>
+
     </div>
 
-   <div class="ink-wash rounded-2xl p-6">
+   <div class="ink-wash rounded-2xl p-6 type-card">
       <h2 class="text-2xl font-bold mb-4">DIFF</h2>
 
       <div class="flex items-center gap-4 mb-3">
@@ -138,7 +172,7 @@
     </div>
 
 
-   <div class="ink-wash rounded-2xl p-6">
+   <div class="ink-wash rounded-2xl p-6 type-card">
       <h2 class="text-2xl font-bold mb-4 text-center">Release years</h2>
 
 
@@ -197,6 +231,25 @@
 const imgStat = document.querySelector("#imgStat")
 const gamesStat = document.querySelector("#gamesStat")
 const devStat = document.querySelector("#devStat")
+const genreStat = document.querySelector("#genreStat")
+
+
+// platform stats
+const platformPC = document.querySelector("#platformPC")
+const platformPS = document.querySelector("#platformPS")
+const platformXBOX = document.querySelector("#platformXBOX")
+const platformNINTENDO = document.querySelector("#platformNINTENDO")
+const platformMAC = document.querySelector("#platformMAC")
+const platformVR = document.querySelector("#platformVR")
+
+const PCNumber = document.querySelector("#PCNumber")
+const PSNumber = document.querySelector("#PSNumber")
+const XBOXNumber = document.querySelector("#XBOXNumber")
+const NINTENDONumber = document.querySelector("#NINTENDONumber")
+const MACNumber = document.querySelector("#MACNumber")
+const VRNumber = document.querySelector("#VRNumber")
+
+
 let allGames = []
 
 async function loadGames() {
@@ -207,31 +260,121 @@ async function loadGames() {
   console.log(allGames)
 
   printHeaderStats()
+  GetPlatformData()
+  printPlatformStats()
 
   return data
 }
 
-function getDifferentDev() {
+function getData(type) {
     for(let i = 0; i < allGames.length; i++) {
-        const dev = allGames[i].developer
-        if(!developerList.includes(dev)) {
-            developerList.push(dev)
+        const selectedCat = allGames[i][type]
+        if(!TypeLists[type].includes(selectedCat)) {
+            TypeLists[type].push(selectedCat)
         }else {
-            console.log(dev)
+            //console.log(selectedCat)
         }
     }
 }
 
-let developerList = []
+function getDataGenre() {
+    for(let i = 0; i < allGames.length; i++) {
+        const currentLine = allGames[i].genre
+        const currentLineSplit = String(currentLine).toLocaleLowerCase().trim().split(",")
+
+        for(let j = 0; j < currentLineSplit.length; j++) {
+          if(!TypeLists.genre.includes(currentLineSplit[j])) {
+            TypeLists.genre.push(currentLineSplit[j])
+          }else {
+            //console.log(`mar benne vn: ${currentLineSplit[j]}`)
+          }
+        }
+
+    }
+}
+
+const TypeLists = {
+    developer: [],
+    genre: [],
+}
+
 function printHeaderStats() {
-    gamesStat.innerText = allGames.length
+  gamesStat.innerText = allGames.length
+
+  getData(`developer`)
+  //console.log(TypeLists.developer)
+  //getData("genre")
+  devStat.innerText = TypeLists.developer.length
+  
+  getDataGenre()
+  //console.log(TypeLists.genre)
+  //getData(``)
+  genreStat.innerText = TypeLists.genre.length
+  
+}
+
+const Platformlist = {
+  PC: 0,
+  PS: 0,
+  XBOX: 0,
+  NINTENDO: 0,
+  MAC: 0,
+  VR: 0
+}
+
+
+function GetPlatformData() {
+  for(let i = 0; i < allGames.length; i++ ) {
+  let platformArrayItem = allGames[i].platform 
+  //console.log(platformArrayItem)
+
+  if(platformArrayItem.includes("PC")) {
+    Platformlist.PC++
+  }
+  if (platformArrayItem.includes("PlayStation")) {
+    Platformlist.PS++
+  }
+  if(platformArrayItem.includes("Xbox")) {
+    Platformlist.XBOX++
+  }
+  if(platformArrayItem.includes("Nintendo")) {
+    Platformlist.NINTENDO++
+  }
+  if(platformArrayItem.includes("macOS")) {
+    Platformlist.MAC++
+  }
+  if(platformArrayItem.includes("VR")) {
+    Platformlist.VR++
+  }
+}
+  //console.log(Platformlist)
+  //console.log(Platformlist.XBOX/allGames.length*100)
+}
+
+function printPlatformStats() {
+  const GamesCount = allGames.length
+  //console.log(GamesCount)
+
+  const makePercentage = (type) => {
+    
+    const platformBar = document.querySelector("#platform" + type);
+    const platformNumber = document.querySelector("#"+type + "Number");
+    
+    const szazalek = (Platformlist[type] / allGames.length) * 100;
+    //console.log(platformBar)
+
+    platformBar.style.width = `${szazalek}%`;
+    platformNumber.innerText = Platformlist[type]
+  }
+  makePercentage("PC")
+  makePercentage("PS")
+  makePercentage("XBOX")
+  makePercentage("NINTENDO")
+  makePercentage("MAC")
+  makePercentage("VR")
 
 
 
-    getDifferentDev()
-    console.log(developerList)
-
-    devStat.innerText = developerList.length
 }
 
 

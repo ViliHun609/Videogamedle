@@ -409,3 +409,7 @@ img {
   margin-bottom: 1rem;
   gap: 1rem;
 }
+
+.bar-fill {
+  transition: width 1s cubic-bezier(.08,.55,0,1);
+}
