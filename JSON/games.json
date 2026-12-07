@@ -1660,6 +1660,680 @@
       },
       "audio": null,
       "funFacts": []
+    },
+    {
+      "id": "fortnite",
+      "name": "Fortnite",
+      "releaseYear": 2017,
+      "developer": "Epic Games",
+      "publisher": "Epic Games",
+      "genre": [
+        "Battle Royale"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 1,
+      "images": {
+        "preview": "/assets/games/fortnite/preview.webp",
+        "gameplay": "/assets/games/fortnite/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "the-walking-dead",
+      "name": "The Walking Dead",
+      "releaseYear": 2012,
+      "developer": "Telltale Games",
+      "publisher": "Skybound Games",
+      "genre": [
+        "Adventure",
+        "Horror",
+        "Choices Matter"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 2,
+      "images": {
+        "preview": "/assets/games/the-walking-dead/preview.webp",
+        "gameplay": "/assets/games/the-walking-dead/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "yakuza-0",
+      "name": "Yakuza 0",
+      "releaseYear": 2015,
+      "developer": "Ryu Ga Gotoku Studio",
+      "publisher": "Sega",
+      "genre": [
+        "Beat 'em up",
+        "Action"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 3,
+      "images": {
+        "preview": "/assets/games/yakuza-0/preview.webp",
+        "gameplay": "/assets/games/yakuza-0/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "yakuza-kiwami",
+      "name": "Yakuza Kiwami",
+      "releaseYear": 2016,
+      "developer": "Ryu Ga Gotoku Studio",
+      "publisher": "Sega",
+      "genre": [
+        "Beat 'em up",
+        "Action"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 3,
+      "images": {
+        "preview": "/assets/games/yakuza-kiwami/preview.webp",
+        "gameplay": "/assets/games/yakuza-kiwami/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+     {
+      "id": "yakuza-kiwami-2",
+      "name": "Yakuza Kiwami 2",
+      "releaseYear": 2017,
+      "developer": "Ryu Ga Gotoku Studio",
+      "publisher": "Sega",
+      "genre": [
+        "Beat 'em up",
+        "Action"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 3,
+      "images": {
+        "preview": "/assets/games/yakuza-kiwami-2/preview.webp",
+        "gameplay": "/assets/games/yakuza-kiwami-2/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+     {
+      "id": "yakuza-3",
+      "name": "Yakuza 3",
+      "releaseYear": 2009,
+      "developer": "Ryu Ga Gotoku Studio",
+      "publisher": "Sega",
+      "genre": [
+        "Beat 'em up",
+        "Action"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 3,
+      "images": {
+        "preview": "/assets/games/yakuza-3/preview.webp",
+        "gameplay": "/assets/games/yakuza-3/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+     {
+      "id": "yakuza-4",
+      "name": "Yakuza 4",
+      "releaseYear": 2010,
+      "developer": "Ryu Ga Gotoku Studio",
+      "publisher": "Sega",
+      "genre": [
+        "Beat 'em up",
+        "Action"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 3,
+      "images": {
+        "preview": "/assets/games/yakuza-4/preview.webp",
+        "gameplay": "/assets/games/yakuza-4/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+     {
+      "id": "yakuza-5",
+      "name": "Yakuza 5",
+      "releaseYear": 2012,
+      "developer": "Ryu Ga Gotoku Studio",
+      "publisher": "Sega",
+      "genre": [
+        "Beat 'em up",
+        "Action"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 3,
+      "images": {
+        "preview": "/assets/games/yakuza-5/preview.webp",
+        "gameplay": "/assets/games/yakuza-5/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+     {
+      "id": "yakuza-6",
+      "name": "Yakuza 6: The Song of Life",
+      "releaseYear": 2016,
+      "developer": "Ryu Ga Gotoku Studio",
+      "publisher": "Sega",
+      "genre": [
+        "Beat 'em up",
+        "Action"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 3,
+      "images": {
+        "preview": "/assets/games/yakuza-6/preview.webp",
+        "gameplay": "/assets/games/yakuza-6/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+     {
+      "id": "yakuza-7",
+      "name": "Yakuza: Like A Dragon",
+      "releaseYear": 2020,
+      "developer": "Ryu Ga Gotoku Studio",
+      "publisher": "Sega",
+      "genre": [
+        "Beat 'em up",
+        "Action",
+        "RPG",
+        "Turn-Based Combat"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 3,
+      "images": {
+        "preview": "/assets/games/yakuza-7/preview.webp",
+        "gameplay": "/assets/games/yakuza-7/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+     {
+      "id": "yakuza-8",
+      "name": "Like a Dragon: Infinite Wealth",
+      "releaseYear": 2024,
+      "developer": "Ryu Ga Gotoku Studio",
+      "publisher": "Sega",
+      "genre": [
+        "Beat 'em up",
+        "Action",
+        "RPG",
+        "Turn-Based Combat"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 3,
+      "images": {
+        "preview": "/assets/games/yakuza-8/preview.webp",
+        "gameplay": "/assets/games/yakuza-8/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "ishin",
+      "name": "Like a Dragon: Ishin!",
+      "releaseYear": 2023,
+      "developer": "Ryu Ga Gotoku Studio",
+      "publisher": "Sega",
+      "genre": [
+        "Beat 'em up",
+        "Action"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 3,
+      "images": {
+        "preview": "/assets/games/ishin/preview.webp",
+        "gameplay": "/assets/games/ishin/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "like-a-dragon-gaiden",
+      "name": "Like a Dragon Gaiden: The Man Who Erased His Name",
+      "releaseYear": 2023,
+      "developer": "Ryu Ga Gotoku Studio",
+      "publisher": "Sega",
+      "genre": [
+        "Beat 'em up",
+        "Action"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 3,
+      "images": {
+        "preview": "/assets/games/like-a-dragon-gaiden/preview.webp",
+        "gameplay": "/assets/games/like-a-dragon-gaiden/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+      {
+      "id": "like-a-dragon-pirate",
+      "name": "Like a Dragon: Pirate Yakuza in Hawaii",
+      "releaseYear": 2025,
+      "developer": "Ryu Ga Gotoku Studio",
+      "publisher": "Sega",
+      "genre": [
+        "Beat 'em up",
+        "Action"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 3,
+      "images": {
+        "preview": "/assets/games/like-a-dragon-pirate/preview.webp",
+        "gameplay": "/assets/games/like-a-dragon-pirate/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "the-evil-within",
+      "name": "The Evil Within",
+      "releaseYear": 2014,
+      "developer": "Tango Gameworks",
+      "publisher": "Bethesda Softworks",
+      "genre": [
+        "Survival Horror",
+        "Action",
+        "Stealth"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 2,
+      "images": {
+        "preview": "/assets/games/the-evil-within/preview.webp",
+        "gameplay": "/assets/games/the-evil-within/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "the-evil-within-2",
+      "name": "The Evil Within 2",
+      "releaseYear": 2017,
+      "developer": "Tango Gameworks",
+      "publisher": "Bethesda Softworks",
+      "genre": [
+        "Survival Horror",
+        "Action",
+        "Stealth"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 2,
+      "images": {
+        "preview": "/assets/games/the-evil-within-2/preview.webp",
+        "gameplay": "/assets/games/the-evil-within-2/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "dishonored",
+      "name": "Dishonored",
+      "releaseYear": 2012,
+      "developer": "Arkane Studios",
+      "publisher": "Bethesda Softworks",
+      "genre": [
+        "Action",
+        "Stealth"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 3,
+      "images": {
+        "preview": "/assets/games/dishonored/preview.webp",
+        "gameplay": "/assets/games/dishonored/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "dishonored-2",
+      "name": "Dishonored 2",
+      "releaseYear": 2016,
+      "developer": "Arkane Studios",
+      "publisher": "Bethesda Softworks",
+      "genre": [
+        "Action",
+        "Stealth"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 3,
+      "images": {
+        "preview": "/assets/games/dishonored-2/preview.webp",
+        "gameplay": "/assets/games/dishonored-2/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "prototype",
+      "name": "Prototype",
+      "releaseYear": 2009,
+      "developer": "Radical Entertainment",
+      "publisher": "Activision",
+      "genre": [
+        "Open World",
+        "Action"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 3,
+      "images": {
+        "preview": "/assets/games/prototype/preview.webp",
+        "gameplay": "/assets/games/prototype/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "prototype-2",
+      "name": "Prototype 2",
+      "releaseYear": 2012,
+      "developer": "Radical Entertainment",
+      "publisher": "Activision",
+      "genre": [
+        "Open World",
+        "Action"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 3,
+      "images": {
+        "preview": "/assets/games/prototype-2/preview.webp",
+        "gameplay": "/assets/games/prototype-2/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "rise-of-the-tomb-raider",
+      "name": "Rise of the Tomb Raider",
+      "releaseYear": 2016,
+      "developer": "Crystal Dynamics",
+      "publisher": "Crystal Dynamics",
+      "genre": [
+        "Adventure",
+        "Action"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 2,
+      "images": {
+        "preview": "/assets/games/rise-of-the-tomb-raider/preview.webp",
+        "gameplay": "/assets/games/rise-of-the-tomb-raider/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "shadow-of-the-tomb-raider",
+      "name": "Shadow of the Tomb Raider",
+      "releaseYear": 2018,
+      "developer": "Crystal Dynamics",
+      "publisher": "Crystal Dynamics",
+      "genre": [
+        "Adventure",
+        "Action"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 3,
+      "images": {
+        "preview": "/assets/games/shadow-of-the-tomb-raider/preview.webp",
+        "gameplay": "/assets/games/shadow-of-the-tomb-raider/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "hades",
+      "name": "Hades",
+      "releaseYear": 2020,
+      "developer": "Supergiant Games",
+      "publisher": "Supergiant Games",
+      "genre": [
+        "Roguelike",
+        "RPG"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox",
+        "Nintendo"
+      ],
+      "difficulty": 2,
+      "images": {
+        "preview": "/assets/games/hades/preview.webp",
+        "gameplay": "/assets/games/hades/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "devil-may-cry-1",
+      "name": "Devil May Cry",
+      "releaseYear": 2001,
+      "developer": "Capcom",
+      "publisher": "Capcom",
+      "genre": [
+        "Hack and Slash",
+        "Action"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 2,
+      "images": {
+        "preview": "/assets/games/devil-may-cry-1/preview.webp",
+        "gameplay": "/assets/games/devil-may-cry-1/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "devil-may-cry-2",
+      "name": "Devil May Cry 2",
+      "releaseYear": 2003,
+      "developer": "Capcom",
+      "publisher": "Capcom",
+      "genre": [
+        "Hack and Slash",
+        "Action"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 3,
+      "images": {
+        "preview": "/assets/games/devil-may-cry-2/preview.webp",
+        "gameplay": "/assets/games/devil-may-cry-2/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "devil-may-cry-3",
+      "name": "Devil May Cry 3: Dante's Awakening",
+      "releaseYear": 2005,
+      "developer": "Capcom",
+      "publisher": "Capcom",
+      "genre": [
+        "Hack and Slash",
+        "Action"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 2,
+      "images": {
+        "preview": "/assets/games/devil-may-cry-3/preview.webp",
+        "gameplay": "/assets/games/devil-may-cry-3/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "devil-may-cry-4",
+      "name": "Devil May Cry 4",
+      "releaseYear": 2008,
+      "developer": "Capcom",
+      "publisher": "Capcom",
+      "genre": [
+        "Hack and Slash",
+        "Action"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 3,
+      "images": {
+        "preview": "/assets/games/devil-may-cry-4/preview.webp",
+        "gameplay": "/assets/games/devil-may-cry-4/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "devil-may-cry-5",
+      "name": "Devil May Cry 5",
+      "releaseYear": 2019,
+      "developer": "Capcom",
+      "publisher": "Capcom",
+      "genre": [
+        "Hack and Slash",
+        "Action"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 2,
+      "images": {
+        "preview": "/assets/games/devil-may-cry-5/preview.webp",
+        "gameplay": "/assets/games/devil-may-cry-5/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "devil-may-cry-reboot",
+      "name": "DMC: Devil May Cry",
+      "releaseYear": 2013,
+      "developer": "Capcom",
+      "publisher": "Capcom",
+      "genre": [
+        "Hack and Slash",
+        "Action"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 3,
+      "images": {
+        "preview": "/assets/games/devil-may-cry-reboot/preview.webp",
+        "gameplay": "/assets/games/devil-may-cry-reboot/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
     }
   ]
 }
