@@ -2174,6 +2174,29 @@
       "funFacts": []
     },
     {
+      "id": "tomb-raider",
+      "name": "Tomb Raider",
+      "releaseYear": 2013,
+      "developer": "Crystal Dynamics",
+      "publisher": "Crystal Dynamics",
+      "genre": [
+        "Adventure",
+        "Action"
+      ],
+      "platform": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "difficulty": 3,
+      "images": {
+        "preview": "/assets/games/tomb-raider/preview.webp",
+        "gameplay": "/assets/games/tomb-raider/gameplay.webp"
+      },
+      "audio": null,
+      "funFacts": []
+    },
+    {
       "id": "hades",
       "name": "Hades",
       "releaseYear": 2020,
