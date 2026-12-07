@@ -150,24 +150,35 @@
     </div>
 
    <div class="ink-wash rounded-2xl p-6 type-card">
-      <h2 class="text-2xl font-bold mb-4">DIFF</h2>
+      <h2 class="text-2xl font-bold mb-4 text-center">DIFF</h2>
+
+    <div class="h-full flex flex-col gap-4">
 
       <div class="flex items-center gap-4 mb-3">
         <span class="w-24 text-sm">EASY</span>
         <div class="flex-1 h-3 rounded-full bg-white/20">
-          <div class="h-3 rounded-full bg-green-400" style="width: 80%"></div>
+          <div class="h-3 rounded-full bg-green-400 bar-fill" id="easyBar" style="width: 80%"></div>
         </div>
-        <span class="w-8 text-right text-sm opacity-70">25</span>
+        <span class="w-8 text-right text-sm opacity-70" id="easyNumber">25</span>
       </div>
 
       <div class="flex items-center gap-4 mb-3">
         <span class="w-24 text-sm">MEDIUM</span>
         <div class="flex-1 h-3 rounded-full bg-white/20">
-          <div class="h-3 rounded-full bg-yellow-400" style="width: 20%"></div>
+          <div class="h-3 rounded-full bg-yellow-400 bar-fill" id="mediumBar" style="width: 20%"></div>
         </div>
-        <span class="w-8 text-right text-sm opacity-70">10</span>
+        <span class="w-8 text-right text-sm opacity-70" id="mediumNumber">10</span>
       </div>
 
+      <div class="flex items-center gap-4 mb-3">
+        <span class="w-24 text-sm">HARD</span>
+        <div class="flex-1 h-3 rounded-full bg-white/20">
+          <div class="h-3 rounded-full bg-red-400 bar-fill" id="hardBar" style="width: 20%"></div>
+        </div>
+        <span class="w-8 text-right text-sm opacity-70" id="hardNumber">10</span>
+      </div>
+
+    </div>
 
     </div>
 
@@ -178,19 +189,19 @@
 
     <div class="flex items-center gap-2 mb-3 ink-style p-4 mx-8 rounded-2xl">
       <p class="uppercase mr-auto">newest:</p>
-      <span class="mx-0 font-secondary">Grand theft auto VI</span>
-      <span class="mx-0 font-secondary">(2026)</span>
+      <span class="mx-0 font-secondary" id="newestGameName"></span>
+      <span class="mx-0 font-secondary" id="newestGameYear">()</span>
     </div>
 
     <div class="flex items-center gap-2 mb-3 ink-style p-4 mx-8 rounded-2xl">
         <p class="uppercase mr-auto">oldest:</p>
-        <span class="mx-0 font-secondary">Half-life 1</span>
-        <span class="mx-0 font-secondary">(1998)</span>
+        <span class="mx-0 font-secondary" id="oldestGameName"></span>
+        <span class="mx-0 font-secondary" id="oldestGameYear">()</span>
     </div>
 
     <div class="flex items-center gap-2 mb-3 ink-style p-4 mx-8 rounded-2xl">
         <p class="uppercase mr-auto">AVG year</p>
-        <span class="mx-0 font-secondary">1998</span>
+        <span class="mx-0 font-secondary" id="avgYear"></span>
     </div>  
 
     <div class="flex items-center gap-2 mb-3 ink-style p-4 mx-8 rounded-2xl">
@@ -250,6 +261,24 @@ const MACNumber = document.querySelector("#MACNumber")
 const VRNumber = document.querySelector("#VRNumber")
 
 
+// years
+const newestGameName = document.querySelector("#newestGameName")
+const newestGameYear = document.querySelector("#newestGameYear")
+const oldestGameName = document.querySelector("#oldestGameName")
+const oldestGameYear = document.querySelector("#oldestGameYear")
+const avgYear = document.querySelector("#avgYear")
+
+
+const easyBar = document.querySelector("#easyBar")
+const easyNumber = document.querySelector("#easyNumber")
+
+const mediumBar = document.querySelector("#mediumBar")
+const mediumNumber = document.querySelector("#mediumNumber")
+
+const hardBar = document.querySelector("#hardBar")
+const hardNumber = document.querySelector("#hardNumber")
+
+
 let allGames = []
 
 async function loadGames() {
@@ -262,7 +291,9 @@ async function loadGames() {
   printHeaderStats()
   GetPlatformData()
   printPlatformStats()
-
+  printReleases()
+  
+  printDiffStats()
   return data
 }
 
@@ -375,6 +406,116 @@ function printPlatformStats() {
 
 
 
+}
+
+
+function printReleases() {
+  let newestGame = allGames[0]
+  let sumOfYears = 0;
+  for(let i = 0; i < allGames.length; i++) {
+    if(newestGame.releaseYear <= allGames[i].releaseYear) {
+      newestGame = allGames[i]
+    }
+    sumOfYears += allGames[i].releaseYear
+    //console.log(newestGame)
+  }
+
+  let oldestGame = allGames[0];
+  for(let i = 0; i < allGames.length; i++) {
+    if(oldestGame.releaseYear >= allGames[i].releaseYear) {
+        oldestGame = allGames[i]
+    }
+  }  
+  //console.log(oldestGame)
+
+  const avgYears = Math.round(sumOfYears / allGames.length)
+  //console.log(sumOfYears)
+  //console.log(avgYears)
+
+
+  let genreTypes = [
+    {
+      type : "action",
+      appear : 12
+    },
+
+    {
+      type : "RPG",
+      appear : 220
+    }
+
+
+  ]
+  console.log(genreTypes)
+
+  allGames.forEach(element => {
+
+    currentElement = element.genre
+    //elementSplit = String(currentElement).split(",")
+    
+    for(let i = 0; i < currentElement.length; i++) {
+      
+      //console.log(currentElement[i])
+      currentType = currentElement[i].toLowerCase()
+
+      // Source - https://stackoverflow.com/a/8217584
+      // Posted by CAFxX, modified by community. See post 'Timeline' for change history
+      // Retrieved 2026-12-07, License - CC BY-SA 4.0
+      if (genreTypes.find(e => e.type === currentType)) {
+        // We found at least one object that we're looking for!
+        console.log(currentType)
+        //// BEFEJEZNI//// BEFEJEZNI
+        //// BEFEJEZNI
+        //// BEFEJEZNI
+
+        //// BEFEJEZNI
+        //// BEFEJEZNI
+        //// BEFEJEZNI
+        //// BEFEJEZNI
+        //// BEFEJEZNI
+
+      }
+
+    }
+
+
+
+  });
+  
+
+console.log(genreTypes)
+
+
+let max = 0;
+genreTypes.forEach(genreTypes => {
+  if (genreTypes.appear > max) {
+    max = genreTypes.type;
+  }
+});
+//assert(max === 444);
+
+console.log(max)
+
+
+
+
+
+
+
+  newestGameName.innerText = newestGame.name
+  newestGameYear.innerText = `(${newestGame.releaseYear})`
+  oldestGameName.innerText = oldestGame.name
+  oldestGameYear.innerText = `(${oldestGame.releaseYear})`
+
+  avgYear.innerText = avgYears
+
+
+
+}
+
+
+function printDiffStats() {
+  
 }
 
 

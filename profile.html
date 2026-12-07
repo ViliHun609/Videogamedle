@@ -26,7 +26,7 @@
                       <line x1="21" y1="12" x2="9" y2="12"></line>
                       <polyline points="14 17 9 12 14 7"></polyline>
                     </svg>
-                    <b>back to homepage</b>
+                    <b>Go back</b>
      
                 </a>
             </div>
@@ -102,4 +102,14 @@
 </footer>
 
 </body>
+<script>
+const homepageLink = document.querySelector("#homepage_link")
+
+homepageLink.setAttribute("href", "#");
+homepageLink.addEventListener("click", (e) => {
+    e.preventDefault()
+    history.back()
+})
+
+</script>
 </html>
