@@ -437,16 +437,11 @@ function printReleases() {
     {
       type : "action",
       appear : 12
-    },
-
-    {
-      type : "RPG",
-      appear : 220
     }
 
 
   ]
-  console.log(genreTypes)
+  //console.log(genreTypes)
 
   allGames.forEach(element => {
 
@@ -464,16 +459,36 @@ function printReleases() {
       if (genreTypes.find(e => e.type === currentType)) {
         // We found at least one object that we're looking for!
         console.log(currentType)
+        
+
+        // Source - https://stackoverflow.com/a/41938641
+        // Posted by Umair Ahmed, modified by community. See post 'Timeline' for change history
+        // Retrieved 2026-12-11, License - CC BY-SA 4.0
+        //Find index of specific object using findIndex method.    
+        objIndex = genreTypes.findIndex(obj => obj.type == currentType);
+        //Log object to Console.
+        //console.log("Before update: ", genreTypes[objIndex])
+        //Update object's name property.
+        genreTypes[objIndex].appear++
+        //Log object to console again.
+        //console.log("After update: ", genreTypes[objIndex])
+      
         //// BEFEJEZNI//// BEFEJEZNI
         //// BEFEJEZNI
         //// BEFEJEZNI
-
         //// BEFEJEZNI
         //// BEFEJEZNI
         //// BEFEJEZNI
         //// BEFEJEZNI
         //// BEFEJEZNI
 
+      }else {
+        let newType = {}
+        newType.type = currentType
+        newType.appear = 1
+
+        genreTypes.push(newType)
+        console.log(genreTypes)
       }
 
     }
