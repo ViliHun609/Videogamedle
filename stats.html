@@ -85,14 +85,44 @@
     <div class="ink-wash rounded-2xl p-6 type-card">
       <h2 class="text-2xl font-bold mb-4">GAMES</h2>
 
+      <div class="flex items-center gap-4 mb-3">
+        <span class="w-24 text-sm">1990s</span>
+        <div class="flex-1 h-3 rounded-full bg-white/20">
+          <div class="h-3 rounded-full bg-teal-400 bar-fill" style="width: 0%" id="year1990-bar"></div>
+        </div>
+        <span class="w-8 text-right text-sm opacity-70" id="year1990-pct">0</span>
+      </div>
+
 
       <div class="flex items-center gap-4 mb-3">
         <span class="w-24 text-sm">2000s</span>
         <div class="flex-1 h-3 rounded-full bg-white/20">
-          <div class="h-3 rounded-full bg-yellow-400" style="width: 80%" id="year2000-bar"></div>
+          <div class="h-3 rounded-full bg-sky-400 bar-fill" style="width: 0%" id="year2000-bar"></div>
         </div>
-        <span class="w-8 text-right text-sm opacity-70" id="year2000-pct">25</span>
+        <span class="w-8 text-right text-sm opacity-70" id="year2000-pct">0</span>
       </div>
+
+
+      <div class="flex items-center gap-4 mb-3">
+        <span class="w-24 text-sm">2010s</span>
+        <div class="flex-1 h-3 rounded-full bg-white/20">
+          <div class="h-3 rounded-full bg-violet-400 bar-fill" style="width: 0%" id="year2010-bar"></div>
+        </div>
+        <span class="w-8 text-right text-sm opacity-70" id="year2010-pct">0</span>
+      </div>
+
+
+      <div class="flex items-center gap-4 mb-3">
+        <span class="w-24 text-sm">2020s</span>
+        <div class="flex-1 h-3 rounded-full bg-white/20">
+          <div class="h-3 rounded-full bg-fuchsia-400 bar-fill" style="width: 0%" id="year2020-bar"></div>
+        </div>
+        <span class="w-8 text-right text-sm opacity-70" id="year2020-pct">0</span>
+      </div>
+
+
+
+
     </div>
 
     <div class="ink-wash rounded-2xl p-6 type-card">
@@ -152,30 +182,30 @@
    <div class="ink-wash rounded-2xl p-6 type-card">
       <h2 class="text-2xl font-bold mb-4 text-center">DIFF</h2>
 
-    <div class="h-full flex flex-col gap-4">
+    <div class="h-full flex flex-col gap-2">
 
       <div class="flex items-center gap-4 mb-3">
         <span class="w-24 text-sm">EASY</span>
         <div class="flex-1 h-3 rounded-full bg-white/20">
-          <div class="h-3 rounded-full bg-green-400 bar-fill" id="easyBar" style="width: 80%"></div>
+          <div class="h-3 rounded-full bg-green-400 bar-fill" id="easyBar" style="width: 0%"></div>
         </div>
-        <span class="w-8 text-right text-sm opacity-70" id="easyNumber">25</span>
+        <span class="w-8 text-right text-sm opacity-70" id="easyNumber">0</span>
       </div>
 
       <div class="flex items-center gap-4 mb-3">
         <span class="w-24 text-sm">MEDIUM</span>
         <div class="flex-1 h-3 rounded-full bg-white/20">
-          <div class="h-3 rounded-full bg-yellow-400 bar-fill" id="mediumBar" style="width: 20%"></div>
+          <div class="h-3 rounded-full bg-yellow-400 bar-fill" id="mediumBar" style="width: 0%"></div>
         </div>
-        <span class="w-8 text-right text-sm opacity-70" id="mediumNumber">10</span>
+        <span class="w-8 text-right text-sm opacity-70" id="mediumNumber">0</span>
       </div>
 
       <div class="flex items-center gap-4 mb-3">
         <span class="w-24 text-sm">HARD</span>
         <div class="flex-1 h-3 rounded-full bg-white/20">
-          <div class="h-3 rounded-full bg-red-400 bar-fill" id="hardBar" style="width: 20%"></div>
+          <div class="h-3 rounded-full bg-red-400 bar-fill" id="hardBar" style="width: 0%"></div>
         </div>
-        <span class="w-8 text-right text-sm opacity-70" id="hardNumber">10</span>
+        <span class="w-8 text-right text-sm opacity-70" id="hardNumber">0</span>
       </div>
 
     </div>
@@ -184,7 +214,7 @@
 
 
    <div class="ink-wash rounded-2xl p-6 type-card">
-      <h2 class="text-2xl font-bold mb-4 text-center">Release years</h2>
+      <h2 class="text-2xl font-bold mb-4 text-center uppercase">Release years</h2>
 
 
     <div class="flex items-center gap-2 mb-3 ink-style p-4 mx-8 rounded-2xl">
@@ -206,8 +236,8 @@
 
     <div class="flex items-center gap-2 mb-3 ink-style p-4 mx-8 rounded-2xl">
         <p class="uppercase mr-auto">Most common GENRE</p>
-        <span class="mx-0 font-secondary">Action:</span>
-        <span class="mx-0 font-secondary">30 games</span>
+        <span class="mx-0 font-secondary capitalize" id="mostCommonGenreType"></span>
+        <span class="mx-0 font-secondary" id="mostCommonGenreNumber"></span>
     </div>
 
 </section>  
@@ -268,15 +298,9 @@ const oldestGameName = document.querySelector("#oldestGameName")
 const oldestGameYear = document.querySelector("#oldestGameYear")
 const avgYear = document.querySelector("#avgYear")
 
+const mostCommonGenreType = document.querySelector("#mostCommonGenreType")
+const mostCommonGenreNumber = document.querySelector("#mostCommonGenreNumber")
 
-const easyBar = document.querySelector("#easyBar")
-const easyNumber = document.querySelector("#easyNumber")
-
-const mediumBar = document.querySelector("#mediumBar")
-const mediumNumber = document.querySelector("#mediumNumber")
-
-const hardBar = document.querySelector("#hardBar")
-const hardNumber = document.querySelector("#hardNumber")
 
 
 let allGames = []
@@ -294,6 +318,7 @@ async function loadGames() {
   printReleases()
   
   printDiffStats()
+  printDecades()
   return data
 }
 
@@ -436,7 +461,7 @@ function printReleases() {
   let genreTypes = [
     {
       type : "action",
-      appear : 12
+      appear : 0
     }
 
 
@@ -458,7 +483,8 @@ function printReleases() {
       // Retrieved 2026-12-07, License - CC BY-SA 4.0
       if (genreTypes.find(e => e.type === currentType)) {
         // We found at least one object that we're looking for!
-        console.log(currentType)
+
+        //console.log(currentType)
         
 
         // Source - https://stackoverflow.com/a/41938641
@@ -472,44 +498,44 @@ function printReleases() {
         genreTypes[objIndex].appear++
         //Log object to console again.
         //console.log("After update: ", genreTypes[objIndex])
-      
-        //// BEFEJEZNI//// BEFEJEZNI
-        //// BEFEJEZNI
-        //// BEFEJEZNI
-        //// BEFEJEZNI
-        //// BEFEJEZNI
-        //// BEFEJEZNI
-        //// BEFEJEZNI
-        //// BEFEJEZNI
-
       }else {
         let newType = {}
         newType.type = currentType
         newType.appear = 1
 
         genreTypes.push(newType)
-        console.log(genreTypes)
+        //console.log(genreTypes)
       }
 
     }
 
 
 
+
+
   });
   
 
-console.log(genreTypes)
+//console.log(genreTypes)
 
 
-let max = 0;
-genreTypes.forEach(genreTypes => {
-  if (genreTypes.appear > max) {
-    max = genreTypes.type;
-  }
-});
-//assert(max === 444);
-
+// Source - https://stackoverflow.com/a/34087850
+// Posted by Andy Polhill, modified by community. See post 'Timeline' for change history
+// Retrieved 2026-12-12, License - CC BY-SA 4.0
+const max = genreTypes.reduce(function(prev, current) {
+  return (prev && prev.appear > current.appear) ? prev : current
+}) //returns object
 console.log(max)
+
+
+// let max = 0;
+// genreTypes.forEach(genreTypes => {
+//   if (genreTypes.appear > max) {
+//     max = genreTypes.type;
+//   }
+// });
+//assert(max === 444);
+//console.log(max)
 
 
 
@@ -524,13 +550,99 @@ console.log(max)
 
   avgYear.innerText = avgYears
 
+  mostCommonGenreType.innerText = max.type
+  mostCommonGenreNumber.innerText = `| ${max.appear} game`
 
 
 }
 
 
 function printDiffStats() {
+
+  const difficultyList = {
+    easy: 0,
+    medium: 0,
+    hard: 0
+  }
+
+  allGames.forEach(element => {
+    const difficulty = element.difficulty
+    if(difficulty === 1) {
+      difficultyList.easy++
+    }else if(difficulty === 2) {
+      difficultyList.medium++
+    }else {
+      difficultyList.hard++
+    }
+  }) 
   
+
+const easyBar = document.querySelector("#easyBar")
+const easyNumber = document.querySelector("#easyNumber")
+
+  const makePercentage = (type) => {
+  
+    const diffBar = document.getElementById(type + "Bar");
+    //console.log(diffBar)
+    const diffBarNumber = document.querySelector("#"+type + "Number");
+    
+    const szazalek = (difficultyList[type] / allGames.length) * 100;
+    //console.log(platformBar)
+    diffBar.style.width = `${szazalek}%`;
+    diffBarNumber.innerText = difficultyList[type]
+  
+  }
+
+  makePercentage("easy")
+  makePercentage("medium")
+  makePercentage("hard")
+
+
+
+
+}
+
+function printDecades() {
+
+const Decadelist = {
+  1990: 0,
+  2000: 0,
+  2010: 0,
+  2020: 0
+}
+
+  allGames.forEach(element => {
+    const year = element.releaseYear
+    if(year < 2000) {
+      Decadelist[1990]++
+    }else if(year < 2010) {
+      Decadelist[2000]++
+    }else if(year < 2020) {
+      Decadelist[2010]++
+    }else if(year < 2030) {
+      Decadelist[2020]++
+    }
+  })
+
+
+  const makePercentage = (type) => {
+  
+    const diffBar = document.getElementById("year"+type + "-bar");
+    console.log(diffBar)
+    const diffBarNumber = document.querySelector("#year"+type + "-pct");
+    
+    const szazalek = (Decadelist[type] / allGames.length) * 100;
+    //console.log(platformBar)
+    diffBar.style.width = `${szazalek}%`;
+    diffBarNumber.innerText = Decadelist[type]
+  
+  }
+
+  makePercentage("1990")
+  makePercentage("2000")
+  makePercentage("2010")
+  makePercentage("2020")
+
 }
 
 
