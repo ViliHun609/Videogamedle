@@ -522,7 +522,7 @@
         "preview": "/assets/games/half-life-2/preview.webp",
         "gameplay": "/assets/games/half-life-2/gameplay.webp"
       },
-      "audio": null,
+      "audio": "/assets/games/half-life-2/audio.mp3",
       "funFacts": []
     },
     {
@@ -934,7 +934,7 @@
         "preview": "/assets/games/left-4-dead-2/preview.webp",
         "gameplay": "/assets/games/left-4-dead-2/gameplay.webp"
       },
-      "audio": null,
+      "audio": "/assets/games/left-4-dead-2/audio.mp3",
       "funFacts": []
     },
     {
@@ -1680,7 +1680,7 @@
         "preview": "/assets/games/fortnite/preview.webp",
         "gameplay": "/assets/games/fortnite/gameplay.webp"
       },
-      "audio": null,
+      "audio": "/assets/games/fortnite/audio.mp3",
       "funFacts": []
     },
     {
@@ -2055,7 +2055,7 @@
         "preview": "/assets/games/dishonored/preview.webp",
         "gameplay": "/assets/games/dishonored/gameplay.webp"
       },
-      "audio": null,
+      "audio": "/assets/games/dishonored/audio.mp3",
       "funFacts": []
     },
     {
@@ -2356,6 +2356,28 @@
         "gameplay": "/assets/games/devil-may-cry-reboot/gameplay.webp"
       },
       "audio": null,
+      "funFacts": []
+    },
+    {
+      "id": "team-fortress-2",
+      "name": "Team Fortress 2",
+      "releaseYear": 2007,
+      "developer": "Valve",
+      "publisher": "Valve",
+      "genre": [
+        "Hero Shooter",
+        "PvP",
+        "FPS"
+      ],
+      "platform": [
+        "PC"
+      ],
+      "difficulty": 1,
+      "images": {
+        "preview": "/assets/games/team-fortress-2/preview.webp",
+        "gameplay": "/assets/games/team-fortress-2/gameplay.webp"
+      },
+      "audio": "/assets/games/team-fortress-2/audio.mp3",
       "funFacts": []
     }
   ]
