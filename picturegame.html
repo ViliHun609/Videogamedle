@@ -199,6 +199,9 @@ let maxGuesses = 5;
 
 let allGames = []; // for testsearch()
 let guesserList = [];
+
+let isInfinity = 0;
+
 // LOADGAMES() !!!!!!!!
 async function loadGames() {
   const response = await fetch('./JSON/games.json');
@@ -216,8 +219,39 @@ async function loadGames() {
 //   //const selectedGame = data.games[selectedIndex];
 //   selectedGame = data.games[selectedIndex];
 
-    selectedIndex = getRandomGameNEW(allGames) 
+
+
+    
+    //selectedIndex = getRandomGameNEW(allGames) 
+    //selectedGame = allGames[selectedIndex]
+    
+    
+    
+    // NEW
+
+    // check the params
+    let params = new URLSearchParams(document.location.search);
+    //const isInfinity = Boolean(params.get("infinity")); // is the string "Jonathan"
+
+    const infinity  = Number(params.get("infinity")); // is the string "Jonathan"
+    console.log(infinity)
+    function numberToBool() {
+        if(infinity === 0) {
+            isInfinity = false;
+        }else {
+            isInfinity = true;
+        }
+    }
+    numberToBool()
+    console.log(isInfinity)
+
+    //chooseGameAndType(isInfinity)
+    
+    selectedIndex = chooseGameAndType(isInfinity)
     selectedGame = allGames[selectedIndex]
+    //console.log(selectedIndex)
+
+
 
   
   //load getRandomDaily
@@ -229,6 +263,8 @@ async function loadGames() {
   
   //console.log(selectedGame.images)
   
+  //checkForLock(isInfinity)
+
   return data
 }
 
@@ -254,34 +290,27 @@ function getRandomGameNEW(allGames) {
 }
 
 // get random game
-async function getRandomIndexDaily(data) {
-    // const d = new Date();
-    // const year = d.getFullYear();
-    // const month = d.getMonth() + 1; 
-    // const day = d.getDate();
+function getRandomIndexDaily(data) {
 
-    // const fulldate = `${year}` + `${month}` + `${day}`;
-    
-    // let selectedIndex = fulldate % data.games.length
+    // Gemini assisted
+    const d = new Date();
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
 
-    const gameWImg = []
-    //const exists = await imageExists('./assets/the-forest/gameplay.webp');
-    //console.log(exists);
-    //console.log(data.games[40].images.gameplay.complete)
-    for(let i = 0; i < data.games.length; i++) {
-        if(await imageExists(data.games[i].images.gameplay)) {
-            gameWImg.push(i)
-        }
+    const dateKey = `${year}-${month}-${day}`; 
+
+    let hash = 0;
+    for (let i = 0; i < dateKey.length; i++) {
+      hash = (hash * 31 + dateKey.charCodeAt(i)) >>> 0; // Gemini assisted
     }
 
+    const gameIndex = hash % allGames.length;
+    //console.log(dateKey, allGames[gameIndex]);
 
-    const arrayIndex = random(0, gameWImg.length-1)
+    console.log("Daily mode")
+    return gameIndex
 
-    console.log(gameWImg)
-    //console.log(arrayIndex)
-    const selectedIndex = gameWImg[arrayIndex]
-    //console.log(selectedIndex)
-    return selectedIndex
 }
 
 
@@ -515,6 +544,26 @@ function displayGamesFilter(games) {
 
 // ------------------------------------------------------
 
+// infinity mode
+function swtichToInfinityMode() {
+
+
+// Source - https://stackoverflow.com/a/71257538
+// Posted by harceo, modified by community. See post 'Timeline' for change history
+// Retrieved 2026-12-14, License - CC BY-SA 4.0
+    const currentUrl = "picturegame.html"
+    location.replace(`${currentUrl}?infinity=1`)
+}
+
+function chooseGameAndType(isInfinity) {
+    if(isInfinity) {
+        return getRandomGameNEW(allGames)
+    }else {
+        return getRandomIndexDaily(allGames)
+    }
+}
+
+
 // 2026.10.21 -- new winner overlay -------------
 const winnerDiv = document.querySelector("#winnerDiv")
 let type = ""
@@ -550,10 +599,19 @@ function winnerOverlay() {
                 <a class="w-fit h-12 rounded-tl-xl rounded-bl-xl flex items-center justify-center overlayBtnLeft p-4" href="./index.html">Homepage</a>
                 <button class="w-fit h-12 rounded-tr-xl rounded-br-xl flex items-center justify-center overlayBtnRight p-4" id="hideOverlayBtn">Hide overlay</button>
             </div>
+            <div>
+                <a href="" class="rounded-xl w-fit mt-auto border-2 px-2 py-1 portal_like hover" id="infinityModeButton">Infinity mode</a>
+            </div>
         </div>
     `
     const hideOverlayBtn = document.querySelector("#hideOverlayBtn")
     hideOverlayBtn.addEventListener("click", hideOverlay)
+
+    const infinityModeButton = document.querySelector("#infinityModeButton")
+    infinityModeButton.addEventListener("click", (e) => {
+        e.preventDefault()
+        swtichToInfinityMode()
+    })
 
 }
 
@@ -589,10 +647,23 @@ function loserOverlay() {
                 <a class="w-fit h-12 rounded-tl-xl rounded-bl-xl flex items-center justify-center overlayBtnLeft p-4" href="./index.html">Homepage</a>
                 <button class="w-fit h-12 rounded-tr-xl rounded-br-xl flex items-center justify-center overlayBtnRight p-4" id="hideOverlayBtn">Hide overlay</button>
             </div>
+            <div>
+                <a href="" class="rounded-xl w-fit mt-auto border-2 px-2 py-1 portal_like hover" id="infinityModeButton">Infinity mode</a>
+            </div>
         </div>
     `
     const hideOverlayBtn = document.querySelector("#hideOverlayBtn")
     hideOverlayBtn.addEventListener("click", hideOverlay)
+
+    
+    // new infinity mode
+    //const infinityModeButton = document.querySelector("#infinityModeButton")
+    infinityModeButton.addEventListener("click", (e) => {
+        e.preventDefault()
+        swtichToInfinityMode()
+    })
+
+
 }
 
 // freeze the state of game NEEDED
@@ -623,6 +694,11 @@ const zoom = document.querySelector("#zoom")
 
 img.style.transform = `scale(${steps[guesses]})`;
 async function scaleRandomly() {
+
+    checkForLock(isInfinity)
+
+
+
     const x = random(15, 85);
     const y = random(15, 85);
     const scale = steps[guesses];
@@ -671,6 +747,25 @@ function changeGuessBars(win) {
     }
 
     guessBars[guesses-1].classList.add("wrong")
+
+
+
+}
+
+
+// check if the game has been played or not
+
+function checkForLock(isInfinity) {
+    let playedPictureGame = localStorage.getItem("playedPictureGame") === 'true';
+    //console.log(playedPictureGame)
+
+    console.log("playedPictureGame: "+playedPictureGame)
+    console.log("isInfinity: "+isInfinity)
+    if(playedPictureGame == true && isInfinity === false) {
+        zoom.innerHTML = `${steps.at(-1)}X Zoom`
+        img.style.transform = `scale(${steps.at(-1)})`;
+        lockGame()
+    }
 
 
 
