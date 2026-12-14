@@ -1212,14 +1212,15 @@
       "funFacts": []
     },
     {
-      "id": "mirrors-edge",
-      "name": "Mirror's edge",
-      "releaseYear": 2008,
-      "developer": "EA DICE",
-      "publisher": "EA",
+      "id": "lost-judgment",
+      "name": "Lost Judgment",
+      "releaseYear": 2021,
+      "developer": "Ryu Ga Gotoku Studio",
+      "publisher": "Sega",
       "genre": [
-        "Parkour",
-        "Action-Adventure"
+        "Beat 'em up",
+        "Action",
+        "Detective"
       ],
       "platform": [
         "PC",
@@ -1228,8 +1229,8 @@
       ],
       "difficulty": 3,
       "images": {
-        "preview": "/assets/games/mirrors-edge/preview.webp",
-        "gameplay": "/assets/games/mirrors-edge/gameplay.webp"
+        "preview": "/assets/games/lost-judgment/preview.webp",
+        "gameplay": "/assets/games/lost-judgment/gameplay.webp"
       },
       "audio": null,
       "funFacts": []
@@ -1578,7 +1579,7 @@
       "publisher": "New Blood Interactive",
       "genre": [
         "FPS",
-        "Boomer Shooter"
+        "Shooter"
       ],
       "platform": [
         "PC"
