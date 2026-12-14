@@ -19,7 +19,7 @@
 
             <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
                 <img src="./images/logo/logo.png" class="h-7" alt="Videogamedle Logo" />
-                <span class="self-center text-xl text-heading font-semibold whitespace-nowrap portal_like">Videogamedle</span>
+                <span class="self-center text-xl text-heading font-semibold whitespace-nowrap portal_like uppercase">Videogamedle</span>
             </a>
 
             <div class="justify-self-center hidden w-full md:flex md:w-auto justify-center" id="navbar-user">
@@ -198,12 +198,36 @@
         
     }
 
+    let playedAudioGame = localStorage.getItem("playedAudioGame") === 'true';
+    console.log(playedAudioGame)
+
+    function printAudioGame () {
+
+    gameCategoryDiv.innerHTML += `
+        <a href="./audiogame.html" class="flex p-4 rounded-md items-center justify-between type-card ink-wash hover">
+          <img src="./images/categories/audio.png" alt="" class="w-20 aspect-square flex-initial rounded-md">
+
+          <div class="ml-4 flex-1 text-left text-lg font-secondary">
+            <h3 class="w-fit inline pr-4 uppercase font-anton text-2xl tracking-wider">Audio</h3>
+            ${playedAudioGame ? '<span class="text-xs font-medium px-1.5 py-0.5 rounded played">played</span> <br>' : '<span class="text-xs font-medium px-1.5 py-0.5 rounded not-played">not played</span> <br>'}
+            <span class="text-sm tracking-tight ">Guess the game based on a short audio clip from the selected game</span>
+          </div>
+          <div class="pr-8 shrink-0">
+              <svg class="w-6 h-6 shrink-0 button-icon-arrow-v2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                <path fill="currentColor" d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224H32c-17.7 0-32 14.3-32 32s14.3 32 32 32h306.7L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/>
+              </svg>
+          </div>
+          </a>
+            `
+    }
+
 //          <span class="text-xs font-medium px-1.5 py-0.5 rounded played">played</span> <br>
 //          <span class="text-xs font-medium px-1.5 py-0.5 rounded not-played">not played</span> <br>
 
 
 printGamedle()
 printPictureGame()
+printAudioGame()
 </script>
 
 </html>
