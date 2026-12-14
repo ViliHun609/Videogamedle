@@ -792,7 +792,7 @@
         "PlayStation",
         "macOS"
       ],
-      "difficulty": 3,
+      "difficulty": 2,
       "images": {
         "preview": "/assets/games/half-life/preview.webp",
         "gameplay": "/assets/games/half-life/gameplay.webp"
@@ -985,23 +985,25 @@
       "funFacts": []
     },
     {
-      "id": "titanfall-2",
-      "name": "Titanfall 2",
-      "releaseYear": 2016,
-      "developer": "Respawn Entertainment",
-      "publisher": "Electronic Arts",
+      "id": "phasmophobia",
+      "name": "Phasmophobia",
+      "releaseYear": 2020,
+      "developer": "Kinetic Games",
+      "publisher": "Kinetic Games",
       "genre": [
-        "FPS"
+        "Horror",
+        "Co-op"
       ],
       "platform": [
         "PC",
         "PlayStation",
-        "Xbox"
+        "Xbox",
+        "VR"
       ],
-      "difficulty": 2,
+      "difficulty": 1,
       "images": {
-        "preview": "/assets/games/titanfall-2/preview.webp",
-        "gameplay": "/assets/games/titanfall-2/gameplay.webp"
+        "preview": "/assets/games/phasmophobia/preview.webp",
+        "gameplay": "/assets/games/phasmophobia/gameplay.webp"
       },
       "audio": null,
       "funFacts": []
@@ -1139,24 +1141,22 @@
       "funFacts": []
     },
     {
-      "id": "no-more-room-in-hell-2",
-      "name": "No More Room in Hell 2",
-      "releaseYear": 2026,
-      "developer": "Torn Banner Studios",
-      "publisher": "Torn Banner Studios",
+      "id": "doom-2",
+      "name": "Doom 2",
+      "releaseYear": 1994,
+      "developer": "id Software",
+      "publisher": "Bethesda Softworks",
       "genre": [
-        "Survival Horror",
+        "Classic",
         "FPS"
       ],
       "platform": [
-        "PC",
-        "PlayStation",
-        "Xbox"
+        "PC"
       ],
-      "difficulty": 2,
+      "difficulty": 1,
       "images": {
-        "preview": "/assets/games/no-more-room-in-hell-2/preview.webp",
-        "gameplay": "/assets/games/no-more-room-in-hell-2/gameplay.webp"
+        "preview": "/assets/games/doom-2/preview.webp",
+        "gameplay": "/assets/games/doom-2/gameplay.webp"
       },
       "audio": null,
       "funFacts": []
@@ -1550,24 +1550,22 @@
       "funFacts": []
     },
     {
-      "id": "outlast-2",
-      "name": "Outlast 2",
-      "releaseYear": 2017,
-      "developer": "Red Barrels",
-      "publisher": "Red Barrels",
+      "id": "doom-1993",
+      "name": "Doom 1",
+      "releaseYear": 1993,
+      "developer": "id Software",
+      "publisher": "Bethesda Softworks",
       "genre": [
-        "Horror",
-        "Survival"
+        "Classic",
+        "FPS"
       ],
       "platform": [
-        "PC",
-        "PlayStation",
-        "Xbox"
+        "PC"
       ],
-      "difficulty": 2,
+      "difficulty": 1,
       "images": {
-        "preview": "/assets/games/outlast-2/preview.webp",
-        "gameplay": "/assets/games/outlast-2/gameplay.webp"
+        "preview": "/assets/games/doom-1993/preview.webp",
+        "gameplay": "/assets/games/doom-1993/gameplay.webp"
       },
       "audio": null,
       "funFacts": []
@@ -1684,25 +1682,24 @@
       "funFacts": []
     },
     {
-      "id": "the-walking-dead",
-      "name": "The Walking Dead",
-      "releaseYear": 2012,
-      "developer": "Telltale Games",
-      "publisher": "Skybound Games",
+      "id": "doom-2016",
+      "name": "DOOM",
+      "releaseYear": 2016,
+      "developer": "id Software",
+      "publisher": "Bethesda Softworks",
       "genre": [
-        "Adventure",
-        "Horror",
-        "Choices Matter"
+        "FPS",
+        "Action"
       ],
       "platform": [
         "PC",
         "PlayStation",
         "Xbox"
       ],
-      "difficulty": 2,
+      "difficulty": 1,
       "images": {
-        "preview": "/assets/games/the-walking-dead/preview.webp",
-        "gameplay": "/assets/games/the-walking-dead/gameplay.webp"
+        "preview": "/assets/games/doom-2016/preview.webp",
+        "gameplay": "/assets/games/doom-2016/gameplay.webp"
       },
       "audio": null,
       "funFacts": []
@@ -1722,7 +1719,7 @@
         "PlayStation",
         "Xbox"
       ],
-      "difficulty": 3,
+      "difficulty": 2,
       "images": {
         "preview": "/assets/games/yakuza-0/preview.webp",
         "gameplay": "/assets/games/yakuza-0/gameplay.webp"
@@ -2188,7 +2185,7 @@
         "PlayStation",
         "Xbox"
       ],
-      "difficulty": 3,
+      "difficulty": 2,
       "images": {
         "preview": "/assets/games/tomb-raider/preview.webp",
         "gameplay": "/assets/games/tomb-raider/gameplay.webp"
@@ -2235,7 +2232,7 @@
         "PlayStation",
         "Xbox"
       ],
-      "difficulty": 2,
+      "difficulty": 3,
       "images": {
         "preview": "/assets/games/devil-may-cry-1/preview.webp",
         "gameplay": "/assets/games/devil-may-cry-1/gameplay.webp"
@@ -2365,7 +2362,7 @@
       "developer": "Valve",
       "publisher": "Valve",
       "genre": [
-        "Hero Shooter",
+        "Shooter",
         "PvP",
         "FPS"
       ],
