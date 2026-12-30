@@ -58,40 +58,34 @@
 
 </header>
 
-<main class="w-screen text-center h-screen mt-8 flex items-center justify-center">
+<main class="w-full text-center flex flex-1 items-center justify-center p-8">
 
-  <div class="bg-neutral-secondary-soft p-12 rounded-lg shadow-md w-full max-w-lg ink-wash backdrop-blur-[16px]">
-    <h1 class="pb-2 text-3xl uppercase mb-6">Register</h1>
-    
-    <form class="space-y-6">
+  <div id="register-card" class="ink-wash p-8 rounded-3xl w-full max-w-lg">
+    <h1 class="pb-2 text-5xl uppercase portal_like">Register</h1>
+
+    <form class="flex flex-col gap-6 text-left" id="register-form">
       <div>
-        <label for="username" class="block font-secondary text-left mb-1 text-sm">Username</label>
-        <input type="text" id="username" name="username" autocomplete="username" class="w-full p-2 rounded-md text-black" required >
-        <p class="text-sm opacity-70" id="password-hint">Username</p>
+        <label for="username" class="font-secondary mb-1 text-sm">Username</label>
+        <input type="text" id="username" name="username" placeholder="Choose a username" autocomplete="off" required class="form-input ink-wash w-full h-12 p-4 rounded-xl">
       </div>
 
       <div>
-        <label for="password" class="block font-secondary text-left mb-1 text-sm">password</label>
-        <input type="password" name="password" id="password" autocomplete="new-password" class="w-full p-2 rounded-md text-black">
-        <p class="text-sm opacity-70" id="password-hint">password</p>
+        <label for="password" class="font-secondary mb-1 text-sm">Password</label>
+        <input type="password" id="password" name="password" autocomplete=on placeholder="Choose a password" required class="form-input ink-wash w-full h-12 p-4 rounded-xl">
       </div>
-
+      
       <div>
-        <label for="confirm_password" class="block font-secondary text-left mb-1 text-sm">confirm password</label>
-        <input type="password" id="confirm_password" name="confirm_password" autocomplete="current-password" required class="w-full p-2 rounded-md text-black">
-        <p class="text-sm opacity-70" id="password-hint">confirm password</p>
+        <label for="confirm_password" class="font-secondary mb-1 text-sm">Confirm password</label>
+        <input type="password" id="confirm_password" name="confirm_password" autocomplete="on" placeholder="Confirm password" required class="form-input ink-wash w-full h-12 p-4 rounded-xl">
+        <label for="confirm_password" class="text-sm text-yellow-500">Do not use a real password!</label>
       </div>
 
-      <div>
-        <label for="pfp_upload" class="block font-secondary text-left mb-1 text-sm">Profile picture</label>
-        <input type="file" name="pfp_upload" id="pfp_upload" class="w-full p-2 rounded-md p-2 border-2">
-        <p class="text-sm text-yellow-500" id="password-hint">If you don't select a picture the default one will be used</p>
-      </div>
 
-      <button type="submit" class="w-full  p-2 ink-wash rounded-md hover text-xl">
-        Register
-      </button>
+
+      <button type="submit" class="overlayBtnRight w-full h-12 rounded-xl text-xl cursor-pointer">Register / Login</button>
     </form>
+  </div>
+
 </main>
 
 <footer class="py-4 text-center text-xs w-full flex items-center justify-center h-fit mt-auto">
@@ -108,8 +102,61 @@
 
 
 
+<script src="./scripts/profileManagement.js"></script>
 <script>
-  
+const form = document.querySelector("#register-form")
+
+form.addEventListener("submit", (e) => {
+    e.preventDefault()
+
+    //console.log(getDate())
+    const date = getDate()
+    const username = document.querySelector("#username").value
+    const password = document.querySelector("#password").value
+    const confirmPassword = document.querySelector("#confirm_password").value
+
+    if (username === "") {
+        console.log("No username")
+        return
+    }
+
+    if (password !== confirmPassword) {
+        //console.log("password no match")
+        alert("Password don't match.")
+        return
+    }
+
+    // login if account 
+    const account = getProfile()
+    if(account && username === account.username) {
+      if(password === account.password) {
+        localStorage.setItem("loggedIn", true)
+        location.replace("./profile.html")
+    }else {
+      alert("Wrong password!")
+      return
+    }
+
+    return
+  }
+
+    if(account && !confirm("This will delete the existing account and its stats. Continue?")) { // gemini help in "confirm"
+      return
+    }
+    saveProfile({
+        username: username,
+        password: password,
+        joinDate: date
+    })
+    createStats()
+    console.log(saveProfile)
+
+    localStorage.setItem("loggedIn", true)
+    location.replace("./profile.html") // https://developer.mozilla.org/en-US/docs/Web/API/Location/replace
+
+})
+
+
 </script>
 </body>
 </html>

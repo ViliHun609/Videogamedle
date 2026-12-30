@@ -41,45 +41,64 @@
 
     <div class="flex h-fit w-full gap-8">
 
-        <section class="flex flex-col w-3/12 gap-4 h-full p-4 pb-8 items-center justify-between text-center mt-12 rounded-2xl ink-wash">
+        <section class="flex flex-col w-3/12 p-4 pb-8 items-center justify-between text-center mt-12 mb-4 rounded-2xl ink-wash">
 
             <div id="profile" class="flex flex-col items-center justify-center mt-10 w-full h-fit">
-                <img src="./assets/games/terraria/preview.webp" alt="profile picture" title="profile picture" class="rounded-full w-3/6 object-cover">
+                <img src="./assets/games/terraria/preview.webp" alt="profile picture" title="profile picture" class="rounded-full w-3/6 aspect-square object-cover">
+                <span class="font-secondary w-full text-sm">Profile picture</span>
+                <select id="picture-select" aria-label="Choose a profile picture" class="form-input ink-wash w-full p-2 rounded-xl text-sm mt-6 cursor-pointer">
+                    <option value="">Choose a picture</option>
+                </select>
             </div>
-
+<!-- 
             <div class="w-full h-2/6 mb-20">
                 <h2 class="text-2xl">Favorite game:</h2>
                 <h2 class="text-xl mb-6">Game name</h2>
                 <img src="./assets/games/satisfactory/preview.webp" alt="" class="rounded-md w-6/12 m-auto ">
-            </div>
+            </div> -->
 
 
-            <a href="" class="w-full h-18 p-4 grid place-content-center text-3xl rounded-3xl font-secondary sign-out">
+            <a href="" class="w-full h-18 p-4 grid place-content-center text-3xl rounded-3xl font-secondary sign-out mt-auto">
                 <span>sign out</span>
             </a>
         </section>
 
 
         <section class="w-9/12 p-4 flex flex-col min-h-0 mt-2">
-            <h1 class="text-6xl font-secondary text-left">koneszka-31</h1>
-            <h2 class="text-lg font-secondary text-left">join date - 2026.08.07.</h2>
+            <!-- <h1 class="text-6xl font-secondary text-left">koneszka-31</h1>
+            <h2 class="text-lg font-secondary text-left">join date - 2026.08.07.</h2> -->
+            <h1 id="profile-name" class="text-6xl font-secondary text-left"></h1>
+            <h2 id="profile-date" class="text-lg font-secondary text-left"></h2>
 
             <div class="flex-1 min-h-0 justify-center p-12 rounded-2xl mt-6 ink-wash">
                 <div class="grid grid-cols-2 gap-12">
-                    <div class="border-2 h-24 rounded-2xl align-center">
+                    <div class="ink-wash p-4 rounded-2xl">
                         <span>Games played</span>
+                        <b id="stat-played" class="block text-3xl"></b>
                     </div>
-
-                    <div class="border-2 h-24">
-                        <span>Win rate (%)</span>
+                    <div class="ink-wash p-4 rounded-2xl">
+                        <span>Games won</span>
+                        <b id="stat-wins" class="block text-3xl"></b>
                     </div>
-
-                    <div class="border-2 h-24">
-                        <span>current streak</span>
+                    <div class="ink-wash p-4 rounded-2xl col-span-2">
+                        <span>Win rate</span>
+                        <b id="stat-winrate" class="block text-3xl"></b>
                     </div>
-
-                    <div class="border-2 h-24">
-                        <span>max streak</span>
+                    <div class="ink-wash p-4 rounded-2xl">
+                        <span>Current streak</span>
+                        <b id="stat-streak" class="block text-3xl"></b>
+                    </div>
+                    <div class="ink-wash p-4 rounded-2xl">
+                        <span>Max streak</span>
+                        <b id="stat-maxstreak" class="block text-3xl"></b>
+                    </div>
+                    <div class="ink-wash p-4 rounded-2xl">
+                        <span>Last time played</span>
+                        <b id="stat-lastplayed" class="block text-3xl"></b>
+                    </div>
+                    <div class="ink-wash p-4 rounded-2xl">
+                        <span>last win at</span>
+                        <b id="stat-lastwin" class="block text-3xl"></b>
                     </div>
                 </div>
             </div>
@@ -102,13 +121,84 @@
 </footer>
 
 </body>
+
+<script src="./scripts/profileManagement.js"></script>
 <script>
+
+//console.log(getProfile())
 const homepageLink = document.querySelector("#homepage_link")
 
 homepageLink.setAttribute("href", "#");
 homepageLink.addEventListener("click", (e) => {
     e.preventDefault()
     history.back()
+})
+
+
+const loggedIn = localStorage.getItem("loggedIn") === "true" // same as checkForLock in picturegame
+const user = getProfile()
+
+if (!user || !loggedIn) {
+    location.replace("./register.html") // if no user or loggedIn is false, back to register
+} else {
+    const profileDate = document.querySelector("#profile-date")
+    const profileName = document.querySelector("#profile-name")
+    
+    const user = getProfile()
+    profileName.innerText = user.username
+    profileDate.innerText = `join date - ${user.joinDate}`
+
+    createStats()
+
+    const stats = getStats(user)
+    const winRate = stats.played === 0 ? 0 : Math.round(stats.wins / stats.played * 100)
+    const streakAlive = stats.lastWin === getDate() || stats.lastWin === getYesterday()
+
+    document.querySelector("#stat-played").innerText = stats.played
+    document.querySelector("#stat-wins").innerText = stats.wins
+    document.querySelector("#stat-winrate").innerText = `${winRate}%`
+    document.querySelector("#stat-streak").innerText = streakAlive ? stats.streak : 0
+    document.querySelector("#stat-maxstreak").innerText = stats.maxStreak
+
+    document.querySelector("#stat-lastplayed").innerText = stats.lastPlayed 
+    document.querySelector("#stat-lastwin").innerText = stats.lastWin
+}
+
+document.querySelector(".sign-out").addEventListener("click", (e) => {
+    e.preventDefault()
+
+    localStorage.setItem("loggedIn", false)
+    location.replace("./index.html")
+})
+
+
+const pictureSelect = document.querySelector("#picture-select")
+
+async function loadPictures() {
+    const response = await fetch("./JSON/games.json")
+    const data = await response.json()
+
+    data.games.forEach(game => {
+        const option = document.createElement("option")
+        option.value = "." + game.images.preview // // gemini help
+        option.innerText = game.name
+        pictureSelect.appendChild(option)
+    })
+
+    const profile = getProfile()
+    if(profile && profile.picture) {
+        pictureSelect.value = profile.picture 
+    }
+}
+loadPictures()
+
+pictureSelect.addEventListener("change", () => {
+    if(pictureSelect.value === "") return
+
+    const profile = getProfile()
+    profile.picture = pictureSelect.value
+    saveProfile(profile)
+    showPicture()
 })
 
 </script>

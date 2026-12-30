@@ -61,6 +61,11 @@
 
     <div class="fixed inset-0 z-20 flex justify-center ink-wash-minimal hidden" id="loserDiv">
         <!-- loser card here -->
+         
+    </div>
+
+    <div class="fixed inset-0 z-20 flex justify-center ink-wash-minimal hidden" id="neutralDiv">
+        <!-- neutral card here -->         
     </div>
 
     <!-- <div class=" absolute w-1/6 h-full flex flex-col justify-center p-4">
@@ -138,6 +143,7 @@
 </p>
 </footer>
 
+<script src="./scripts/profileManagement.js"></script>
 <script>
 
 const searchItems = document.querySelectorAll(".searchItem");
@@ -421,10 +427,24 @@ function guessCurrentGame(guessedGame) {
 
         changeGuessBars(win)
 
-        localStorage.setItem("playedPictureGame", true)
+        // WINNER
+        // localStorage.setItem("playedPictureGame", true)
 
-        localStorage.setItem("lastDatePlayed", currentDate) 
-        //console.log(lastDatePlayed)
+        // localStorage.setItem("lastDatePlayed", currentDate) 
+        // //console.log(lastDatePlayed)
+
+        // if(!isInfinity) {
+        //     console.log(getProfile())
+        //     addWin()
+        //     console.log(getProfile())
+        // }
+        if(!isInfinity) {
+            localStorage.setItem("playedPictureGame", true)
+            localStorage.setItem("lastDatePlayed", currentDate)
+            addWin()
+        }
+
+
         return;
 
     } else {
@@ -432,13 +452,33 @@ function guessCurrentGame(guessedGame) {
         guess()
         changeGuessBars()
 
-        localStorage.setItem("playedPictureGame", false)
+        // localStorage.setItem("playedPictureGame", false)
+
+
     }
 
     if(guesses >= maxGuesses) {
         lost = 1;
         lockGame()
         loserOverlay()
+        
+        // localStorage.setItem("playedPictureGame", true)
+
+        // localStorage.setItem("lastDatePlayed", currentDate) 
+
+        // if(!isInfinity) {
+        //     console.log(getProfile())
+        //     addLoss()
+        //     console.log(getProfile())
+        // }
+
+        if(!isInfinity) {
+            localStorage.setItem("playedPictureGame", true)
+            localStorage.setItem("lastDatePlayed", currentDate)
+            addLoss()
+        }
+
+    return
     }
 }
 
@@ -600,17 +640,23 @@ function winnerOverlay() {
                 <button class="w-fit h-12 rounded-tr-xl rounded-br-xl flex items-center justify-center overlayBtnRight p-4" id="hideOverlayBtn">Hide overlay</button>
             </div>
             <div>
-                <a href="" class="rounded-xl w-fit mt-auto border-2 px-2 py-1 portal_like hover" id="infinityModeButton">Infinity mode</a>
+                <a href="" class="rounded-xl w-fit mt-auto border-2 px-2 py-1 portal_like hover" id="infinityModeButton"} ">${isInfinity ? "Again" : "Infinity mode"}</a>
             </div>
         </div>
     `
     const hideOverlayBtn = document.querySelector("#hideOverlayBtn")
     hideOverlayBtn.addEventListener("click", hideOverlay)
+    //console.log(isInfinity)
 
     const infinityModeButton = document.querySelector("#infinityModeButton")
     infinityModeButton.addEventListener("click", (e) => {
         e.preventDefault()
-        swtichToInfinityMode()
+        if(isInfinity) {
+            window.location.reload();
+        }else {
+            swtichToInfinityMode()
+        }
+
     })
 
 }
@@ -634,6 +680,56 @@ function loserOverlay() {
     `
         <div class="w-[25%] h-fit m-auto flex flex-col p-8 rounded-3xl gap-6 ink-wash" id="loser-card">
             <b class="text-xl">You have lost</b>
+
+            <div class="relative w-full overflow-hidden rounded-3xl">
+                <img src="${selectedGame.images.gameplay}" alt="gameplay picture of ${selectedGame.name}" class="w-full h-fit">
+                <div class="absolute w-full bottom-0 ink-wash px-4 py-3">
+                    <span class="block text-xs uppercase tracking-wider opacity-70">The game was</span>
+                    <b class="block text-lg font-secondary">${selectedGame.name}</b>
+                </div>
+            </div>
+
+            <div class="w-full mt-auto flex justify-center p-4 text-center">
+                <a class="w-fit h-12 rounded-tl-xl rounded-bl-xl flex items-center justify-center overlayBtnLeft p-4" href="./index.html">Homepage</a>
+                <button class="w-fit h-12 rounded-tr-xl rounded-br-xl flex items-center justify-center overlayBtnRight p-4" id="hideOverlayBtn">Hide overlay</button>
+            </div>
+            <div>
+                <a href="" class="rounded-xl w-fit mt-auto border-2 px-2 py-1 portal_like hover" id="infinityModeButton"} ">${isInfinity ? "Again" : "Infinity mode"}</a>
+            </div>
+        </div>
+    `
+    const hideOverlayBtn = document.querySelector("#hideOverlayBtn")
+    hideOverlayBtn.addEventListener("click", hideOverlay)
+
+    
+    // new infinity mode
+    //const infinityModeButton = document.querySelector("#infinityModeButton")
+    infinityModeButton.addEventListener("click", (e) => {
+        e.preventDefault()
+        if(isInfinity) {
+            window.location.reload();
+        }else {
+            swtichToInfinityMode()
+        }
+
+    })
+
+
+}
+
+const neutralDiv = document.querySelector("#neutralDiv")
+
+function neutralOverlay() {
+
+    type = neutralDiv
+    searchbar.value = ""
+    //lockGame()
+    neutralDiv.classList.remove("hidden")
+
+    neutralDiv.innerHTML = 
+    `
+        <div class="w-[25%] h-fit m-auto flex flex-col p-8 rounded-3xl gap-6 ink-wash" id="neutral-card">
+            <b class="text-xl">You've already compeleted it for today</b>
 
             <div class="relative w-full overflow-hidden rounded-3xl">
                 <img src="${selectedGame.images.gameplay}" alt="gameplay picture of ${selectedGame.name}" class="w-full h-fit">
@@ -764,6 +860,7 @@ function checkForLock(isInfinity) {
     if(playedPictureGame == true && isInfinity === false) {
         zoom.innerHTML = `${steps.at(-1)}X Zoom`
         img.style.transform = `scale(${steps.at(-1)})`;
+        neutralOverlay()
         lockGame()
     }
 

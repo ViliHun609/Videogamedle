@@ -398,6 +398,16 @@ img {
   color: var(--bg-win);
 }
 
+/* neutral overlay */
+
+#neutral-card {
+  animation: floatFade .8s cubic-bezier(.22, 1, .36, 1);
+}
+
+#neutral-card b {
+  color: var(--color-text);
+}
+
 
 .selectedWithKeyboard {
   border: 2px solid var(--portal-orange);
@@ -412,4 +422,22 @@ img {
 
 .bar-fill {
   transition: width 1s cubic-bezier(.08,.55,0,1);
+}
+
+/* new register css*/
+/* #register-card {
+  animation: floatFade .8s cubic-bezier(.22, 1, .36, 1);
+} */
+
+.form-input {
+  transition: border-color .3s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--portal-blue);
+}
+
+.form-input option {
+  background-color: var(--ink-wash-1);
 }
