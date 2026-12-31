@@ -43,7 +43,7 @@
         "preview": "/assets/games/satisfactory/preview.webp",
         "gameplay": "/assets/games/satisfactory/gameplay.webp"
       },
-      "audio": null,
+      "audio": "/assets/games/satisfactory/audio.mp3",
       "funFacts": []
     },
     {
@@ -1392,7 +1392,7 @@
         "preview": "/assets/games/sekiro/preview.webp",
         "gameplay": "/assets/games/sekiro/gameplay.webp"
       },
-      "audio": null,
+      "audio": "/assets/games/sekiro/audio.mp3",
       "funFacts": []
     },
      {

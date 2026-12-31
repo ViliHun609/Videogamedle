@@ -359,7 +359,7 @@ function testsearch() {
 function handleKeys(e) {
   //console.log(e.key);
   maxElemInSearchBar = 4
-  if (e.key === "Enter") {
+  if (e.key === "Enter" && !e.repeat && results[arrowIndex]) { // claude help in e.repeat!
     e.preventDefault();
     guessCurrentGame(results[arrowIndex])
     deleteCurrentGuess(results[arrowIndex], arrowIndex)
